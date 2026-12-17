@@ -6,10 +6,10 @@ Status legend: DONE / PARTIAL / TODO. B2 becomes PASS only when all links resolv
 ## Data Science & Modeling — 30%
 
 - [x] DONE — Problem statement: model changes which pets are featured and the sponsor match tier.
-- [x] DONE — Baselines: heuristic 0.565, browser logistic 0.614 vs HistGB 0.688 (`outputs/metrics.json`).
+- [x] DONE — Baselines: heuristic 0.630, browser logistic 0.682 vs HistGB 0.758 (`outputs/metrics.json`).
 - [x] DONE — `StratifiedGroupKFold(5)` by RescuerID; train/test shelters disjoint; no random split.
 - [x] DONE — Seeds, input SHA-256 hashes, package versions logged in `outputs/metrics.json`.
-- [x] DONE — Calibration: ECE 0.017 overall, Brier 0.223.
+- [x] DONE — Calibration: ECE 0.019 overall, Brier 0.168 (95% bootstrap CI 0.735–0.781).
 - [x] DONE — Slice analysis by species, age bucket, photo count (`outputs/ERROR_ANALYSIS.md`).
 - [x] DONE — Limitations section in notebook, Writeup and error analysis.
 

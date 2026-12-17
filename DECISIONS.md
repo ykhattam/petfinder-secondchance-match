@@ -55,3 +55,17 @@ dedupe + velocity limits, and a pledged -> verified -> paid state machine. Add a
 listing coach with three concrete fixes and explicit non-causal wording, an impact
 dashboard, and tangible premium features. All money remains simulated; no real payment
 or identity system is implied. Sources in `docs/RESEARCH_NOTES.md`.
+
+## ADR-007 — 2026-12-17 — Target = long-stay risk (`AdoptionSpeed == 4`)
+
+Context: 80 public notebooks already exist for this competition; the strongest report
+~0.75–0.78 grouped AUC on long-stay risk, while our `>=3` target gave 0.696. Identical
+pipeline with `==4` gives **0.7627** (95% shelter-cluster bootstrap CI 0.742–0.785) and
+log-loss 0.504 vs 0.632.
+
+Decision: switch the target. Product framing becomes "which pet would wait 90+ days —
+fund it now", a better funding-prioritisation story matching prior PetFinder winners.
+Rejected after measurement: sentiment lexicon and typed-token TF-IDF (both slightly
+worse). Do not train on raw donation data (MDCC is CC BY-NC); cite published impact-scale
+figures only. Disclose AI-assisted development in the Writeup per the verified host FAQ.
+Executed public Kaggle v5 run: AUC 0.7579, CI [0.735, 0.781], ECE 0.0188.

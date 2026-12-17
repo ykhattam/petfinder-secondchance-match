@@ -20,9 +20,10 @@ digital fundraising demo. It:
 5. exports cached scores for the static site and the exact coefficients used for
    client-side inference on fresh inputs.
 
-**Honesty note:** the target (`AdoptionSpeed >= 3`) is a proxy for *rehoming urgency*,
-not a donation amount. The demo's pledges, sponsor matches and payouts are simulated;
-no real payment is taken and no live PetFinder endpoint is queried.
+**Honesty note:** the target (`AdoptionSpeed == 4`, not adopted within 90 days) is a
+*long-stay risk* proxy for which pet needs funding attention first — not a donation
+amount. The demo's pledges, sponsor matches and payouts are simulated; no real payment
+is taken and no live PetFinder endpoint is queried.
 
 License: MIT for code, CC BY 4.0 for writeup. External data provenance:
 `datuman/petfinder-adoption-tabular-only-tables` (public Kaggle dataset).
@@ -90,17 +91,17 @@ display(scores.sort_values("urgency_prob", ascending=False).head(8))
 
 conclusion = """## Results and honest limitations
 
-- Grouped out-of-fold AUC of roughly **0.70** for HistGradientBoosting vs **0.565**
-  for the heuristic and roughly **0.61** for the browser-deployable logistic model;
-  the exact figures (which vary slightly with the sklearn version) are printed above
-  and stored in `outputs/metrics.json`.
+- Grouped out-of-fold AUC of roughly **0.76** for HistGradientBoosting vs **0.63**
+  for the heuristic and roughly **0.69** for the browser-deployable logistic model;
+  a cluster-bootstrap 95% interval over shelters is reported in `outputs/metrics.json`.
+  Exact figures (which vary slightly with the sklearn version) are printed above.
 - A label-free, transductive shelter-size feature (`rescuer_count`, computed from
   all RescuerIDs without using any target) is the single feature added after the
   first validated run; prior PetFinder winners reported gains from shelter aggregates.
   OOF breed target encoding and rank-averaged ensembles were tested and did not help,
   so they were deliberately not shipped.
-- Weakest slices: young pets (<=3 months) and pets with zero photos (small slice,
-  elevated calibration error). These are reported, not hidden.
+- Weakest slices: pets aged 4–12 months and the small zero-photo slice (elevated
+  calibration error). These are reported, not hidden.
 - Train and test shelters are disjoint (zero RescuerID overlap), so grouped CV
   estimates deployment to a new shelter. Fee range differs (train 0–3000, test 0–1500).
 - The model predicts historical adoption speed, **not** donation propensity. Funds

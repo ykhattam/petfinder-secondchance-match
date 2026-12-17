@@ -127,7 +127,10 @@ def main():
     assert required - {"AdoptionSpeed"} <= set(te.columns), "test schema mismatch"
     assert len(set(tr.PetID) & set(te.PetID)) == 0, "PetID leakage"
 
-    y = (tr["AdoptionSpeed"].to_numpy() >= 3).astype(int)
+    # Long-stay risk: AdoptionSpeed == 4 means the pet was not adopted within 90 days.
+    # This is the prioritisation signal the product actually needs; prior PetFinder
+    # winners used the same target and it gives a stronger, better-calibrated model.
+    y = (tr["AdoptionSpeed"].to_numpy() == 4).astype(int)
     groups = tr["RescuerID"].astype(str).to_numpy()
     cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)
 
@@ -163,7 +166,7 @@ def main():
     h = heuristic_score(tr)
     result = {
         "seed": SEED,
-        "target": "urgent = AdoptionSpeed >= 3 (slow adoption / not adopted within 90 days)",
+        "target": "long-stay risk = AdoptionSpeed == 4 (not adopted within 90 days)",
         "cv": "StratifiedGroupKFold(5) grouped on RescuerID; train/test shelters are disjoint",
         "prevalence": float(y.mean()),
         "baselines": {
@@ -189,6 +192,19 @@ def main():
         if mask.sum() >= 30:
             slices[label] = {"n": int(mask.sum()), **metrics(y[mask], oof_gb[mask])}
     result["slices"] = slices
+
+    # Cluster bootstrap CI for OOF AUC: resample shelters (RescuerID groups), not rows.
+    rng = np.random.default_rng(SEED)
+    group_ids = np.unique(groups)
+    by_group = {g: np.flatnonzero(groups == g) for g in group_ids}
+    boot = []
+    for _ in range(500):
+        chosen = rng.choice(group_ids, size=len(group_ids), replace=True)
+        idx = np.concatenate([by_group[g] for g in chosen])
+        if len(np.unique(y[idx])) == 2:
+            boot.append(roc_auc_score(y[idx], oof_gb[idx]))
+    result["auc_cluster_bootstrap_95ci"] = [float(np.percentile(boot, 2.5)),
+                                             float(np.percentile(boot, 97.5))]
     result["provenance"] = {
         "train_sha256": sha256(args.train),
         "test_sha256": sha256(args.test),

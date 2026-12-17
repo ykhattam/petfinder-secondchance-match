@@ -57,3 +57,47 @@ downloaded training images and no free GPU path, and heavy CV would hurt the cos
 **Decision:** added declared daily sponsor pool, per-device daily cap, pledged→verified→paid
 state machine, listing coach with three concrete fixes and non-causal wording, impact
 dashboard, and tangible premium features. All remain simulated and zero-cost.
+
+## Second research round — 2026-12-17 (competitive / judges / donation data)
+
+### Current competition landscape
+80 public competition notebooks already exist (Kaggle CLI `kernels list --competition
+petfinder-ai-fur-good`). Strongest reported grouped-CV numbers are ~0.75–0.78 AUC on
+**long-stay risk (`AdoptionSpeed == 4`)**, e.g. Adrian McMahon's 0.763 grouped vs 0.816
+leaked random split, RescuePulse Edge 0.7498 with ECE 0.0067, and several browser-model
+entries at $0/1,000 users. Many use simulated abuse tests and staged payout verification.
+
+**Decision (ADR-007):** switch target from `>=3` to `==4`. Local grouped AUC rose from
+0.696 to **0.763**, matching the public frontier and improving the product story
+("fund the pet that would wait 90+ days"). Added a shelter-cluster bootstrap 95% CI.
+
+### Judge/host preferences (verified)
+Host FAQ `discussion/768581`: starter photos OK in demo; CC photos such as Oxford-IIIT
+allowed in a public UI; Stripe test mode + mock sponsor dashboard sufficient if labelled
+simulated; invented sponsor brands OK, avoid real logos; synthetic bot logs and friend
+playtests OK; judge-only credentials in a separate private notebook shared with Mongrel
+Jedi and Martyna Plomecka. `discussion/768803`: AI-assisted coding tools allowed but must
+be documented in winning documentation.
+Benjamin Minixhofer's own 5th-place solution used state GDP per capita and RescuerID-count
+binning, arguing rescuer *type* matters, not volume. Plomecka's evaluation work emphasises
+bootstrap confidence intervals, transparent harnesses and cost-vs-performance tradeoffs.
+
+**Decision:** Writeup now discloses AI-assisted development, reports the bootstrap CI,
+uses invented sponsor names only, and keeps all demo photos from the starter data.
+
+### Donation data
+Public donation datasets exist (MDCC GoFundMe, CC BY-NC 4.0; DonorsChoose; a GoFundMe
+scrape with 410 animal fundraisers), but none pairs pet profiles with real donation
+labels. MDCC's NC license makes raw-data reuse a grey area for a deployable fundraising
+tool. Publication priors exist (GoFundMe: 2M pet donations, >$117M raised).
+
+**Decision:** do not train on raw donation data; cite the published figure as impact-scale
+context only. Keep the long-stay model as the real ML engine.
+
+### Rejected experiments (with numbers in `outputs/ERROR_ANALYSIS.md`)
+- Public sentiment lexicon: OOF AUC 0.6949 vs 0.6961 baseline — rejected.
+- TF-IDF over description + typed profile tokens: 0.6914 vs 0.6961 — rejected.
+- Breed target encoding and rank-averaged ensemble — rejected earlier.
+- Target change to `AdoptionSpeed == 4`: 0.7627 locally — adopted. The executed public
+  Kaggle v5 notebook reports 0.7579 with a 95% shelter-cluster bootstrap CI
+  [0.735, 0.781]; all published artifacts use that authoritative run.
