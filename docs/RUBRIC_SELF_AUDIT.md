@@ -26,7 +26,7 @@ Status legend: DONE / PARTIAL / TODO. B2 becomes PASS only when all links resolv
 - [x] DONE — Fresh-input form scores typed profiles with exported notebook coefficients (client-side).
 - [x] DONE — Edge cases: missing Name/Description, zero photos, extreme Fee/Age handled in pipeline.
 - [x] DONE — Public live URL: https://ykhattam.github.io/petfinder-secondchance-match/ (all assets HTTP 200).
-- [x] DONE — Public Kaggle notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv (pushed, run status check pending).
+- [x] DONE — Public Kaggle notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv (pushed; run status COMPLETE on 2026-12-17).
 
 ## Operating Cost & Margin — 10%
 
