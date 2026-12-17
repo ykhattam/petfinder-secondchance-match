@@ -45,8 +45,8 @@
     <section id="fresh" class="panel">
       <h2>Test the model on a fresh profile</h2>
       <p class="muted">Runs the notebook's lightweight logistic model entirely in your browser — no server, no API call.
-         This is the deployable fresh-input model (OOF AUC 0.616); the catalogue above uses cached
-         HistGradientBoosting scores (OOF AUC 0.687).</p>
+         This is the deployable fresh-input model (OOF AUC 0.614); the catalogue above uses cached
+         HistGradientBoosting scores (OOF AUC 0.681).</p>
       <form id="freshForm" class="form">
         <label>Species <select id="f_type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
         <label>Age (months) <input id="f_age" type="number" min="0" max="300" value="8" required></label>
@@ -80,8 +80,8 @@
 
   <footer>
     <p>Data: competition starter catalogue + historical PetFinder adoption outcomes from a public Kaggle dataset.
-       Validation: StratifiedGroupKFold(5) by shelter, out-of-fold AUC 0.687 vs 0.565 heuristic and 0.616 browser model,
-       ECE 0.016. The notebook is attached to the Writeup. Open-source license: MIT (code) / CC BY 4.0 (writeup).</p>
+       Validation: StratifiedGroupKFold(5) by shelter, out-of-fold AUC 0.681 vs 0.565 heuristic and 0.614 browser model,
+       ECE 0.020. The notebook is attached to the Writeup. Open-source license: MIT (code) / CC BY 4.0 (writeup).</p>
   </footer>
   <script src="app.js" defer></script>
 </body>

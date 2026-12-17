@@ -79,7 +79,7 @@ function renderGrid() {
   $('stats').innerHTML = `
     <div class="stat"><b>${state.pets.length}</b><span>catalogue pets scored by the notebook model</span></div>
     <div class="stat"><b>${high}</b><span>high-urgency pets prioritised for matching</span></div>
-    <div class="stat"><b>0.687</b><span>grouped out-of-fold AUC (heuristic 0.565)</span></div>`;
+    <div class="stat"><b>0.681</b><span>grouped out-of-fold AUC (heuristic 0.565)</span></div>`;
 }
 
 function scoreFresh(values) {
