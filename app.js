@@ -126,7 +126,7 @@ function scoreFresh(values) {
   }
   // 19 numeric codes + 3 text features + label-free shelter-size default = 23 features.
   const vec = [values.type, values.age, 307, 307, values.gender, 1, 1, 1,
-    values.maturity, values.fur, values.vacc, 3, values.ster, values.health,
+    values.mat, values.fur, values.vacc, 3, values.ster, values.health,
     1, values.fee, 41326, 0, values.photo, m.rescuer_count_default];
   const desc = values.desc || '';
   vec.push(0, desc.length, desc.trim() ? desc.trim().split(/\s+/).length : 0);
