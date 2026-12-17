@@ -68,4 +68,17 @@ fund it now", a better funding-prioritisation story matching prior PetFinder win
 Rejected after measurement: sentiment lexicon and typed-token TF-IDF (both slightly
 worse). Do not train on raw donation data (MDCC is CC BY-NC); cite published impact-scale
 figures only. Disclose AI-assisted development in the Writeup per the verified host FAQ.
-Executed public Kaggle v5 run: AUC 0.7579, CI [0.735, 0.781], ECE 0.0188.
+Executed public Kaggle v5 run: AUC 0.7579; v6 blend: 0.761, CI [0.738, 0.784], ECE 0.0215.
+
+## ADR-008 — 2026-12-17 — Ship the probability blend
+
+Context: LightGBM (15 leaves) reached 0.766 local AUC vs HistGB 0.763; probability
+averaging the two reached 0.7675 with better log-loss (0.500) and Brier (0.165).
+Rank averaging gave 0.768 but ECE 0.22 — rejected. Shelter-count quantile binning
+research-backed on 2019 QWK gave no AUC gain locally (0.7673 vs 0.7675) — rejected.
+State GDP/population/HDI joins add complexity and no isolated effect size — skipped.
+Isotonic calibration can lower AUC (ties); full-precision probabilities kept.
+
+Decision: final catalogue scores = mean of HistGB and LightGBM15 probabilities. The
+browser-deployable logistic model is unchanged for fresh inputs. The public notebook
+installs LightGBM if absent (free, no paid API).

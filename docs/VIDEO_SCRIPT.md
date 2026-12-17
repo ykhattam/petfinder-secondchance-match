@@ -13,7 +13,7 @@ interactions, flite-synthesised narration and burned-in captions. Upload it to Y
 | 1:20–1:55 | Fresh-profile form + listing coach result | "Judges can test fresh inputs here. This runs the notebook's exact logistic coefficients in your browser — no API call. It also gives three concrete listing fixes. Photo quality is associated with faster adoption in published studies; we make no causal claim." |
 | 1:55–2:15 | Unlock Profile Builder snippet | "A simulated $2 donation unlocks a share card with a verified badge, multi-photo layout and view counter — the features real pet platforms charge for. Nothing is charged here." |
 | 2:15–2:40 | Impact dashboard + cost methodology table | "The dashboard shows simulated funds unlocked, profiles improved and a sponsor leaderboard. Hosting is static and inference is cached or browser-side: RM0–2 per 1,000 users, with source links on screen." |
-| 2:40–2:55 | Notebook URL and OOF AUC on screen | "The public Kaggle notebook shows grouped 5-fold validation by shelter: 0.758 AUC versus 0.630 heuristic, ECE 0.019, with honest weak slices. Live demo and code are linked in the Writeup." |
+| 2:40–2:55 | Notebook URL and OOF AUC on screen | "The public Kaggle notebook shows grouped 5-fold validation by shelter: 0.761 AUC versus 0.630 heuristic, ECE 0.021, with honest weak slices. Live demo and code are linked in the Writeup." |
 
 Screenshots for the media gallery: 0:10 (hero), 0:35 (catalogue), 1:05 (ledger states),
 1:45 (coach result), 2:25 (impact/cost). Upload the video to YouTube (unlisted or public)

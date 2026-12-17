@@ -101,3 +101,29 @@ context only. Keep the long-stay model as the real ML engine.
 - Target change to `AdoptionSpeed == 4`: 0.7627 locally — adopted. The executed public
   Kaggle v5 notebook reports 0.7579 with a 95% shelter-cluster bootstrap CI
   [0.735, 0.781]; all published artifacts use that authoritative run.
+
+## Peak research round — 2026-12-17
+
+Sources: 5th-place PetFinder writeup (Benjamin Minixhofer), 1st/2nd-place writeups,
+OpenDOSM CC BY 4.0 state GDP, Kaggle CC0 population and HDI datasets, scikit-learn
+calibration docs. All uplift figures are from the 2019 QWK leaderboard, so treated as
+priors for our binary AUC, not guarantees.
+
+- Shelter-count quantile binning: reported ~+0.01 QWK. Tested locally on our blend:
+  0.7673 vs 0.7675 AUC — no gain, **rejected** (ECE slightly better, not worth complexity).
+- State GDP/capita (OpenDOSM `gdp_state_real_supply.csv`, CC BY 4.0), state population
+  (Kaggle CC0) and HDI were used by top teams. Not added: join risk on numeric state
+  codes and no isolated published effect size; label-free but not worth the complexity.
+- TF-IDF SVD: 256 components cost ~0.007 LB in 5th place; our 16 components are safe,
+  all fitted inside folds.
+- Calibration: strict monotone Platt leaves AUC unchanged; isotonic creates ties and can
+  lower AUC (scikit-learn docs). We keep full-precision probabilities, no post-processing.
+- CatBoost: no verified case of beating LGBM/XGBoost on this dataset; 1st place dropped it.
+- LightGBM 2nd-place parameter set informed our test; small leaves (15) beat 31 leaves
+  locally (0.766 vs 0.762). Probability-averaging the HistGB + LightGBM15 blend reached
+  0.7675 AUC with better log-loss (0.500) and Brier (0.165) than either model alone;
+  rank-averaging destroyed calibration (ECE 0.22) and was rejected.
+
+**Decision (ADR-008):** ship the probability blend. Keep shelter count raw; no socioeconomic
+join; no isotonic; full-precision cached scores. Executed public Kaggle v6 reports
+blend AUC 0.7609 (HistGB 0.7579, LightGBM 0.7578), CI [0.738, 0.784], ECE 0.0215.

@@ -101,5 +101,5 @@
  ],
  "intercept": -1.0860935170609498,
  "rescuer_count_default": 5.0,
- "note": "Logistic model trained in the public notebook; OOF AUC reported in metrics.json. Use for fresh-input inference in the browser; catalogue scores use cached HistGradientBoosting."
+ "note": "Logistic model trained in the public notebook; OOF AUC reported in metrics.json. Use for fresh-input inference in the browser; catalogue scores use the cached blend."
 }

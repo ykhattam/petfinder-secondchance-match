@@ -26,6 +26,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import StandardScaler
+import lightgbm as lgb
 
 SEED = 42
 NUMERIC = [
@@ -135,6 +136,8 @@ def main():
     cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)
 
     oof_gb = np.zeros(len(y))
+    oof_lgb = np.zeros(len(y))
+    oof_blend = np.zeros(len(y))
     oof_lr = np.zeros(len(y))
     fold_rows = []
     # Browser-deployable features are the first len(NUMERIC)+4 columns of make_features
@@ -151,6 +154,18 @@ def main():
         p_gb = gb.predict_proba(Xval)[:, 1]
         oof_gb[val_idx] = p_gb
 
+        # A regularised LightGBM adds a small but consistent gain. Probability averaging
+        # (not rank averaging) improves AUC and log-loss without wrecking calibration.
+        lgbm = lgb.LGBMClassifier(
+            n_estimators=600, learning_rate=0.05, num_leaves=15, min_child_samples=25,
+            subsample=0.8, colsample_bytree=0.8, reg_lambda=1.0,
+            random_state=SEED, verbose=-1, n_jobs=4,
+        )
+        lgbm.fit(Xtr, y[fit_idx])
+        p_lgb = lgbm.predict_proba(Xval)[:, 1]
+        oof_lgb[val_idx] = p_lgb
+        oof_blend[val_idx] = (p_gb + p_lgb) / 2
+
         Xtr_b, Xval_b = Xtr[:, :browser_width], Xval[:, :browser_width]
         scaler_b = StandardScaler().fit(Xtr_b)
         lr = LogisticRegression(max_iter=2000, C=0.5)
@@ -158,9 +173,12 @@ def main():
         p_lr = lr.predict_proba(scaler_b.transform(Xval_b))[:, 1]
         oof_lr[val_idx] = p_lr
 
+        p_blend = (p_gb + p_lgb) / 2
         fold_rows.append({"fold": fold, "n_fit": len(fit_idx), "n_val": len(val_idx),
-                          "gb": metrics(y[val_idx], p_gb), "browser_lr": metrics(y[val_idx], p_lr)})
-        print(f"fold {fold}: gb_auc={fold_rows[-1]['gb']['auc']:.4f} "
+                          "gb": metrics(y[val_idx], p_gb), "lgbm": metrics(y[val_idx], p_lgb),
+                          "blend": metrics(y[val_idx], p_blend),
+                          "browser_lr": metrics(y[val_idx], p_lr)})
+        print(f"fold {fold}: blend_auc={fold_rows[-1]['blend']['auc']:.4f} "
               f"browser_lr_auc={fold_rows[-1]['browser_lr']['auc']:.4f}")
 
     h = heuristic_score(tr)
@@ -175,6 +193,8 @@ def main():
             "browser_logistic_oof": metrics(y, oof_lr),
         },
         "hist_gradient_boosting_oof": metrics(y, oof_gb),
+        "lightgbm_oof": metrics(y, oof_lgb),
+        "blend_oof": metrics(y, oof_blend),
         "folds": fold_rows,
     }
 
@@ -190,7 +210,7 @@ def main():
         "photos_3plus": tr.PhotoAmt.to_numpy() >= 3,
     }.items():
         if mask.sum() >= 30:
-            slices[label] = {"n": int(mask.sum()), **metrics(y[mask], oof_gb[mask])}
+            slices[label] = {"n": int(mask.sum()), **metrics(y[mask], oof_blend[mask])}
     result["slices"] = slices
 
     # Cluster bootstrap CI for OOF AUC: resample shelters (RescuerID groups), not rows.
@@ -202,7 +222,7 @@ def main():
         chosen = rng.choice(group_ids, size=len(group_ids), replace=True)
         idx = np.concatenate([by_group[g] for g in chosen])
         if len(np.unique(y[idx])) == 2:
-            boot.append(roc_auc_score(y[idx], oof_gb[idx]))
+            boot.append(roc_auc_score(y[idx], oof_blend[idx]))
     result["auc_cluster_bootstrap_95ci"] = [float(np.percentile(boot, 2.5)),
                                              float(np.percentile(boot, 97.5))]
     result["provenance"] = {
@@ -210,6 +230,7 @@ def main():
         "test_sha256": sha256(args.test),
         "train_rows": len(tr), "test_rows": len(te),
         "python": sys.version.split()[0], "sklearn": sklearn.__version__,
+        "lightgbm": lgb.__version__,
         "numpy": np.__version__, "pandas": pd.__version__, "platform": platform.platform(),
     }
     (out / "metrics.json").write_text(json.dumps(result, indent=2))
@@ -221,7 +242,13 @@ def main():
         l2_regularization=1.0, random_state=SEED,
     )
     final.fit(X_full, y)
-    p_test = final.predict_proba(X_test)[:, 1]
+    final_lgb = lgb.LGBMClassifier(
+        n_estimators=600, learning_rate=0.05, num_leaves=15, min_child_samples=25,
+        subsample=0.8, colsample_bytree=0.8, reg_lambda=1.0,
+        random_state=SEED, verbose=-1, n_jobs=4,
+    )
+    final_lgb.fit(X_full, y)
+    p_test = (final.predict_proba(X_test)[:, 1] + final_lgb.predict_proba(X_test)[:, 1]) / 2
     scores = pd.DataFrame({
         "PetID": te.PetID.to_numpy(), "Type": te.Type.to_numpy(),
         "Age": te.Age.to_numpy(), "PhotoAmt": te.PhotoAmt.to_numpy(),
@@ -231,7 +258,7 @@ def main():
     scores.to_csv(out / "urgency_scores.csv", index=False)
     (out / "demo_scores.json").write_text(json.dumps(
         {"generated_by": "notebook/pipeline.py", "seed": SEED,
-         "model": "HistGradientBoosting", "rows": len(scores),
+         "model": "HistGradientBoosting + LightGBM probability average", "rows": len(scores),
          "scores": scores.to_dict("records")}, indent=1))
 
     # Export the lightweight logistic model for zero-cost client-side inference on fresh inputs.
@@ -247,7 +274,7 @@ def main():
         "intercept": float(browser.intercept_[0]),
         "rescuer_count_default": float(np.median(tr.RescuerID.map(counts).to_numpy(float))),
         "note": "Logistic model trained in the public notebook; OOF AUC reported in metrics.json. "
-                "Use for fresh-input inference in the browser; catalogue scores use cached HistGradientBoosting.",
+                "Use for fresh-input inference in the browser; catalogue scores use the cached blend.",
     }, indent=1))
 
     # Compact catalogue for the static demo (joins model scores to display fields).
@@ -256,7 +283,8 @@ def main():
     disp["Description"] = disp.Description.fillna("").astype(str).str.slice(0, 180)
     disp = disp.merge(scores[["PetID", "urgency_prob", "tier"]], on="PetID")
     disp.to_json(out / "pets.json", orient="records")
-    print(json.dumps({k: result[k] for k in ["prevalence", "baselines", "hist_gradient_boosting_oof"]}, indent=2))
+    print(json.dumps({k: result[k] for k in ["prevalence", "baselines", "hist_gradient_boosting_oof",
+                                             "lightgbm_oof", "blend_oof", "auc_cluster_bootstrap_95ci"]}, indent=2))
     print("wrote", out / "metrics.json", out / "urgency_scores.csv", out / "demo_scores.json")
 
 

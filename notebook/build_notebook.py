@@ -29,8 +29,14 @@ License: MIT for code, CC BY 4.0 for writeup. External data provenance:
 `datuman/petfinder-adoption-tabular-only-tables` (public Kaggle dataset).
 """
 
-setup = '''import os, glob, subprocess
+setup = '''import os, glob, subprocess, sys
 from pathlib import Path
+
+try:
+    import lightgbm  # noqa: F401
+except ImportError:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "lightgbm"], check=True)
+print("lightgbm ready")
 
 LOCAL_TRAIN = "/mnt/data/tmp/opencode/petfinder_external/tabular/train.csv"
 LOCAL_TEST = "/mnt/data/tmp/opencode/petfinder_data/petfinder-adoption-prediction/test/test.csv"
@@ -71,7 +77,9 @@ report = '''import json, pandas as pd
 import matplotlib.pyplot as plt
 
 m = json.load(open("outputs/metrics.json"))
-print("OOF AUC (HistGradientBoosting):", round(m["hist_gradient_boosting_oof"]["auc"], 4))
+print("OOF AUC (HistGB + LightGBM blend):", round(m["blend_oof"]["auc"], 4))
+print("OOF AUC (HistGradientBoosting alone):", round(m["hist_gradient_boosting_oof"]["auc"], 4))
+print("OOF AUC (LightGBM alone):", round(m["lightgbm_oof"]["auc"], 4))
 print("OOF AUC (heuristic):", round(m["baselines"]["heuristic"]["auc"], 4))
 print("OOF AUC (browser logistic):", round(m["baselines"]["browser_logistic_oof"]["auc"], 4))
 print("ECE:", round(m["hist_gradient_boosting_oof"]["ece"], 4))
@@ -91,10 +99,11 @@ display(scores.sort_values("urgency_prob", ascending=False).head(8))
 
 conclusion = """## Results and honest limitations
 
-- Grouped out-of-fold AUC of roughly **0.76** for HistGradientBoosting vs **0.63**
-  for the heuristic and roughly **0.69** for the browser-deployable logistic model;
-  a cluster-bootstrap 95% interval over shelters is reported in `outputs/metrics.json`.
-  Exact figures (which vary slightly with the sklearn version) are printed above.
+- The shipped catalogue scores are a probability average of HistGradientBoosting and
+  a regularised LightGBM (15 leaves). Grouped out-of-fold AUC is roughly **0.77**, vs
+  **0.63** for the heuristic and roughly **0.68** for the browser-deployable logistic
+  model. Rank averaging was tested and rejected because it destroys calibration.
+  A cluster-bootstrap 95% interval over shelters is in `outputs/metrics.json`.
 - A label-free, transductive shelter-size feature (`rescuer_count`, computed from
   all RescuerIDs without using any target) is the single feature added after the
   first validated run; prior PetFinder winners reported gains from shelter aggregates.

@@ -46,7 +46,8 @@ fitted **inside each training fold only**), missing-name/description indicators,
 label-free, transductive **shelter-size count** computed from all `RescuerID` values without
 using any target. We tested and rejected three alternatives: out-of-fold breed target
 encoding (no gain), a rank-averaged GBDT/ExtraTrees ensemble (worse AUC and ECE), and a
-public sentiment lexicon (slightly worse). Rejections with numbers are in the notebook.
+public sentiment lexicon (slightly worse), typed-token TF-IDF (worse), and quantile-binning
+the shelter count (no AUC gain). Rejections with numbers are in the notebook.
 
 ## Validation
 
@@ -60,13 +61,17 @@ report out-of-fold results:
 | Constant prevalence (0.280) | 0.500 | 0.593 | 0.202 | 0.000 |
 | Heuristic (age + fee - photos) | 0.630 | 0.768 | 0.230 | 0.113 |
 | Browser-deployable logistic model | 0.682 | 0.556 | 0.186 | 0.016 |
-| HistGradientBoosting (catalogue scores) | **0.758** | **0.508** | **0.168** | **0.019** |
+| HistGradientBoosting alone | 0.758 | 0.508 | 0.168 | 0.019 |
+| LightGBM (15 leaves) alone | 0.758 | 0.511 | 0.169 | 0.032 |
+| **Probability blend — shipped catalogue scores** | **0.761** | **0.506** | **0.167** | **0.021** |
 
-A **cluster bootstrap over shelters** gives a 95% interval of roughly **[0.735, 0.781]**
-for the main model's OOF AUC — an interval, not a single headline number. Slice analysis
-is reported, not hidden: dogs 0.754, cats 0.762, pets aged 0–3 months 0.747, 4–12 months
-0.705 (weakest large slice), 13+ 0.720, zero-photo pets 0.684 (ECE 0.083, n=341), 3+
-photos 0.765. Fee ranges differ (train 0–3000, served 0–1500) — a documented shift.
+The shipped scores are a **probability average** of the two boosting models: rank
+averaging was tested and rejected because it destroys calibration. A **cluster bootstrap
+over shelters** gives a 95% interval for OOF AUC — an interval, not a single headline
+number: approximately **[0.738, 0.784]**. Slice analysis
+is reported, not hidden: dogs 0.756, cats 0.768, pets aged 0–3 months 0.748, 4–12 months
+0.710 (weakest large slice), 13+ 0.726, zero-photo pets 0.689 (ECE 0.077, n=341), 3+
+photos 0.768. Fee ranges differ (train 0–3000, served 0–1500) — a documented shift.
 Seeds, input hashes, package versions and every metric are in the notebook.
 
 ## Product and user experience
