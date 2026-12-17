@@ -37,9 +37,18 @@ LOCAL_TEST = "/mnt/data/tmp/opencode/petfinder_data/petfinder-adoption-predictio
 if os.path.exists(LOCAL_TRAIN) and os.path.exists(LOCAL_TEST):
     TRAIN, TEST = LOCAL_TRAIN, LOCAL_TEST
 else:
-    candidates = glob.glob("/kaggle/input/petfinder-ai-fur-good/**/test/test.csv", recursive=True)
-    assert candidates, "competition test.csv not found under /kaggle/input"
-    TEST = candidates[0]
+    print("Kaggle input roots:", os.listdir("/kaggle/input") if os.path.isdir("/kaggle/input") else "none")
+    candidates = (glob.glob("/kaggle/input/**/test/test.csv", recursive=True)
+                  + glob.glob("/kaggle/input/**/test.csv", recursive=True))
+    if candidates:
+        TEST = candidates[0]
+    else:
+        # Rules were accepted before upload; the Kaggle API token in the notebook can fetch the starter file.
+        os.makedirs("comp", exist_ok=True)
+        subprocess.run(["kaggle", "competitions", "download", "petfinder-ai-fur-good",
+                        "-f", "petfinder-adoption-prediction/test/test.csv",
+                        "-p", "comp", "--unzip"], check=True)
+        TEST = "comp/petfinder-adoption-prediction/test/test.csv"
     os.makedirs("external", exist_ok=True)
     if not os.path.exists("external/train.csv"):
         subprocess.run(["kaggle", "datasets", "download",
@@ -113,6 +122,8 @@ nb = {
     },
     "nbformat": 4, "nbformat_minor": 5,
 }
+for i, cell in enumerate(nb["cells"]):
+    cell["id"] = f"cell-{i}"
 out = ROOT / "notebook" / "petfinder_urgency.ipynb"
 out.write_text(json.dumps(nb, indent=1))
 print("wrote", out, out.stat().st_size, "bytes")

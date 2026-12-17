@@ -16,6 +16,13 @@ This project is the named owner of the Jan 21 – Apr 18 slot as of 2026-12-16
 | Starter data | Historical PetFinder adoption dataset: label CSVs, `test/`, `test_images/`, `test_metadata/`; >=20,000 files / >=423 MB | Kaggle CLI manifest |
 | Winner license | MIT/Apache-2.0 code, CC BY 4.0 writeup; public after close | rules |
 
+## Public artifacts
+
+- Live demo: https://ykhattam.github.io/petfinder-secondchance-match/
+- Code: https://github.com/ykhattam/petfinder-secondchance-match
+- Kaggle notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv
+- Writeup draft: `writeup/WRITEUP.md` (1,216 words; only the YouTube placeholder remains)
+
 ## Objective
 
 A working, purely digital fundraising system whose ML does real product work,
