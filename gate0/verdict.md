@@ -111,8 +111,8 @@ only after this recorded owner GO.
 
 - B1 resolved to PASS: permitted public labelled source found (14,993 rows, same
   schema), zero PetID overlap, zero RescuerID overlap -> grouped CV mandatory.
-- Model validated: StratifiedGroupKFold(5) by RescuerID, OOF AUC 0.681 vs 0.565
-  heuristic / 0.614 browser logistic, ECE 0.020; slice analysis in
+- Model validated: StratifiedGroupKFold(5) by RescuerID, OOF AUC 0.688 vs 0.565
+  heuristic / 0.614 browser logistic, ECE 0.017; slice analysis in
   `outputs/ERROR_ANALYSIS.md`. All metrics in `outputs/metrics.json`.
 - Artifacts built: `notebook/petfinder_urgency.ipynb` (generated from the validated
   `notebook/pipeline.py`), `app/` static demo (cached scores + client-side logistic
@@ -128,7 +128,7 @@ Public artifacts now live (2026-12-16):
   branch root; `/`, `app.js`, both JSON data files and an image returned HTTP 200).
 - Notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv
   (pushed via `kaggle kernels push`; version 3 status **COMPLETE**, end-to-end run
-  reproduced OOF AUC 0.6815 / 0.6142 / 0.5651 and ECE 0.0197).
+  reproduced OOF AUC 0.6879 / 0.6141 / 0.5651 and ECE 0.0174).
 
 Still outstanding before submission: confirm the Kaggle notebook run completes
 successfully, product screenshots, <=3 min demo video, and replacing the YouTube

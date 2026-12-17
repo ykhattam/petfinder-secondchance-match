@@ -44,8 +44,15 @@ def sha256(path):
     return h.hexdigest()
 
 
-def make_features(tr, te):
-    """Fit text transform on tr only; return aligned numeric matrices."""
+def make_features(tr, te, counts=None):
+    """Fit text transform on tr only; return aligned numeric matrices.
+
+    `counts` is a transductive, label-free RescuerID frequency map computed once
+    from all train+test rows. Prior PetFinder winners found shelter-level count
+    aggregates useful; using all IDs is safe because no target is involved.
+    """
+    if counts is None:
+        counts = pd.concat([tr.RescuerID, te.RescuerID], ignore_index=True).value_counts()
     def text_feats(df):
         desc = df["Description"].fillna("").astype(str)
         name_missing = df["Name"].isna().astype(int).to_numpy()
@@ -69,6 +76,7 @@ def make_features(tr, te):
         X["name_missing"] = nm
         X["desc_len"] = df["Description"].fillna("").astype(str).str.len().to_numpy()
         X["desc_words"] = df["Description"].fillna("").astype(str).str.split().str.len().to_numpy()
+        X["rescuer_count"] = df["RescuerID"].map(counts).fillna(0).to_numpy(dtype=np.float32)
         for j in range(Z.shape[1]):
             X[f"svd_{j}"] = Z[:, j]
         return X.to_numpy(dtype=np.float32)
@@ -126,11 +134,12 @@ def main():
     oof_gb = np.zeros(len(y))
     oof_lr = np.zeros(len(y))
     fold_rows = []
-    # Browser-deployable features are the first len(NUMERIC)+3 columns of make_features
-    # (numeric codes + name_missing + desc_len + desc_words); SVD text columns follow.
-    browser_width = len(NUMERIC) + 3
+    # Browser-deployable features are the first len(NUMERIC)+4 columns of make_features
+    # (numeric codes + name_missing + desc_len + desc_words + rescuer_count); SVD follows.
+    browser_width = len(NUMERIC) + 4
+    counts = pd.concat([tr.RescuerID, te.RescuerID], ignore_index=True).value_counts()
     for fold, (fit_idx, val_idx) in enumerate(cv.split(tr, y, groups)):
-        Xtr, Xval = make_features(tr.iloc[fit_idx], tr.iloc[val_idx])
+        Xtr, Xval = make_features(tr.iloc[fit_idx], tr.iloc[val_idx], counts)
         gb = HistGradientBoostingClassifier(
             max_iter=180, learning_rate=0.07, max_leaf_nodes=31,
             l2_regularization=1.0, random_state=SEED,
@@ -190,7 +199,7 @@ def main():
     (out / "metrics.json").write_text(json.dumps(result, indent=2))
 
     # Final fit on all labelled rows, score the competition catalogue
-    X_full, X_test = make_features(tr, te)
+    X_full, X_test = make_features(tr, te, counts)
     final = HistGradientBoostingClassifier(
         max_iter=180, learning_rate=0.07, max_leaf_nodes=31,
         l2_regularization=1.0, random_state=SEED,
@@ -210,7 +219,7 @@ def main():
          "scores": scores.to_dict("records")}, indent=1))
 
     # Export the lightweight logistic model for zero-cost client-side inference on fresh inputs.
-    names = list(NUMERIC) + ["name_missing", "desc_len", "desc_words"]
+    names = list(NUMERIC) + ["name_missing", "desc_len", "desc_words", "rescuer_count"]
     X_full_b, X_test_b = X_full[:, :browser_width], X_test[:, :browser_width]
     scaler_b = StandardScaler().fit(X_full_b)
     browser = LogisticRegression(max_iter=2000, C=0.5).fit(scaler_b.transform(X_full_b), y)
@@ -220,6 +229,7 @@ def main():
         "scale": [float(v) for v in scaler_b.scale_],
         "coef": [float(v) for v in browser.coef_[0]],
         "intercept": float(browser.intercept_[0]),
+        "rescuer_count_default": float(np.median(tr.RescuerID.map(counts).to_numpy(float))),
         "note": "Logistic model trained in the public notebook; OOF AUC reported in metrics.json. "
                 "Use for fresh-input inference in the browser; catalogue scores use cached HistGradientBoosting.",
     }, indent=1))

@@ -32,7 +32,26 @@ client-side inference.
 a hard spend cap; no paid API in the required live path. Simulated sponsor/payment
 hooks only. Main-track aspiration does not justify paid infrastructure.
 
-## ADR-004 — pending — Product concept
+## ADR-004 — 2026-12-16 — Product concept: SecondChance Match + Profile Polish
 
-Choose from `docs/PRODUCT_CONCEPTS.md` after inspecting the data. Must record which
-ML target is trained on what labels, and how the same artifact is used in the demo.
+Core = urgency-ranked simulated sponsor matching; premium layer = Profile Builder.
+Both share one trained model. Target = `AdoptionSpeed >= 3` from the public historical
+dataset; competition catalogue is the unlabelled serving set. See `docs/PRODUCT_CONCEPTS.md`.
+
+## ADR-005 — 2026-12-17 — Keep one feature, reject two experiments
+
+Context: external research (`docs/RESEARCH_NOTES.md`) suggested shelter aggregates,
+breed target encoding and rank-averaged ensembles.
+
+Decision: keep the label-free transductive `rescuer_count` feature (local grouped AUC
+0.687 -> 0.696). Reject OOF breed target encoding (no gain) and rank-averaged
+HistGB+ExtraTrees+logistic ensemble (0.689, worse ECE). Reject image models: no
+downloaded training images and no free GPU path; they would weaken the cost category.
+
+## ADR-006 — 2026-12-17 — Bounded, auditable simulated ledger
+
+Adopt a declared RM100/day sponsor pool, two verified pledges per device per day,
+dedupe + velocity limits, and a pledged -> verified -> paid state machine. Add a free
+listing coach with three concrete fixes and explicit non-causal wording, an impact
+dashboard, and tangible premium features. All money remains simulated; no real payment
+or identity system is implied. Sources in `docs/RESEARCH_NOTES.md`.

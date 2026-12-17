@@ -1,45 +1,81 @@
 /* SecondChance Match — static demo. Cached HistGB scores for the catalogue;
-   browser-side logistic model for fresh inputs. No network calls beyond data files. */
+   browser-side logistic model for fresh inputs. All money is simulated. */
 const IMAGES = new Set(['745bd4228', '82e5205d1', '504026b8a', 'd49c7fc09', 'e2dfc2935']);
-const state = { pets: [], shown: 24, model: null, funds: 0, match: 0, pledges: {}, stamps: [] };
-
+const DAILY_CAP = 2, POOL_PER_DAY = 100, PLEDGE = 2, MATCH = 1;
+const today = () => new Date().toISOString().slice(0, 10);
+const state = {
+  pets: [], shown: 24, model: null,
+  funds: 0, match: 0, pledges: {}, dailyDay: today(), dailyCount: 0,
+  pool: POOL_PER_DAY, actions: [], coach: 0, stamps: [],
+};
 const $ = (id) => document.getElementById(id);
 const money = (n) => 'RM ' + n.toFixed(0);
 const sigmoid = (z) => 1 / (1 + Math.exp(-z));
 
 function toast(msg) {
   document.querySelectorAll('.toast').forEach((t) => t.remove());
-  const t = document.createElement('div');
-  t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
-  setTimeout(() => t.remove(), 2600);
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2800);
 }
-
-function loadLedger() {
-  try {
-    const s = JSON.parse(localStorage.getItem('sc_ledger') || '{}');
-    state.funds = s.funds || 0; state.match = s.match || 0; state.pledges = s.pledges || {};
-  } catch (e) { /* start clean */ }
-  renderLedger();
-}
-function saveLedger() {
+function save() {
   localStorage.setItem('sc_ledger', JSON.stringify({
     funds: state.funds, match: state.match, pledges: state.pledges,
+    dailyDay: state.dailyDay, dailyCount: state.dailyCount, pool: state.pool,
+    actions: state.actions, coach: state.coach,
   }));
+  renderLedger();
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem('sc_ledger') || '{}');
+    Object.assign(state, {
+      funds: s.funds || 0, match: s.match || 0, pledges: s.pledges || {},
+      actions: s.actions || [], coach: s.coach || 0,
+    });
+    if (s.dailyDay === today()) {
+      state.dailyCount = s.dailyCount || 0;
+      state.pool = s.pool === undefined ? POOL_PER_DAY : s.pool;
+    } else { state.dailyDay = today(); state.dailyCount = 0; state.pool = POOL_PER_DAY; }
+  } catch (e) { /* clean session */ }
   renderLedger();
 }
 function renderLedger() {
   $('totalFunds').textContent = money(state.funds);
   $('matchFunds').textContent = money(state.match);
+  $('impFunds').textContent = money(state.funds + state.match);
+  $('impCoach').textContent = state.coach;
+  $('stateCounts').textContent = `${state.actions.filter(a=>a.state==='pledged').length} / ` +
+    `${state.actions.filter(a=>a.state==='verified').length} / ` +
+    `${state.actions.filter(a=>a.state==='paid').length}`;
+  $('pool').textContent = money(state.pool);
+  $('poolBig').textContent = money(state.pool);
+  const high = state.pets.filter((p) => p.tier === 'high').length;
+  $('impPets').textContent = high;
+  $('actions').innerHTML = state.actions.slice(0, 8).map((a) =>
+    `<li><code>${a.id}</code> <span class="pill ${a.state}">${a.state}</span> ` +
+    `${money(a.amount)} + ${money(a.match)} match · ${new Date(a.ts).toLocaleTimeString()}</li>`).join('') ||
+    '<li class="muted">No simulated actions yet.</li>';
+  const names = ['Simulated Sponsor A', 'Simulated Sponsor B', 'Simulated Sponsor C'];
+  $('sponsors').innerHTML = names.map((n, i) =>
+    `<li>${n} — ${money(Math.round(state.match * [0.5,0.3,0.2][i]))} pledged to the pool</li>`).join('');
 }
 
 function pledge(petId, amount) {
   const now = Date.now();
   state.stamps = state.stamps.filter((t) => now - t < 60000);
-  if (state.stamps.length >= 3) { toast('Rate limit: max 3 pledges per minute (simulated safeguard).'); return false; }
+  if (state.stamps.length >= 3) { toast('Rate limit: max 3 pledges/minute (simulated safeguard).'); return false; }
   if (state.pledges[petId]) { toast('This pet already has a pledge from this device (dedupe safeguard).'); return false; }
-  state.pledges[petId] = now; state.stamps.push(now);
-  state.funds += amount; state.match += 1; saveLedger();
-  toast('Simulated pledge ' + money(amount) + ' + RM 1 sponsor match recorded.');
+  if (state.dailyCount >= DAILY_CAP) { toast('Daily cap reached: 2 verified pledges per device per day.'); return false; }
+  if (state.pool < amount + MATCH) { toast('Simulated daily sponsor pool exhausted.'); return false; }
+  state.pledges[petId] = now; state.stamps.push(now); state.dailyCount++;
+  const action = { id: petId, amount, match: MATCH, state: 'pledged', ts: now };
+  state.actions.unshift(action); save();
+  setTimeout(() => { action.state = 'verified'; save(); }, 1200);
+  setTimeout(() => {
+    action.state = 'paid'; state.funds += amount; state.match += MATCH;
+    state.pool -= amount + MATCH; save();
+    toast('Simulated payout recorded: ' + money(amount) + ' + ' + money(MATCH) + ' sponsor match.');
+  }, 2600);
   return true;
 }
 
@@ -61,47 +97,55 @@ function card(pet) {
     </div>
     <button type="button">Pledge RM 2 (simulated)</button>`;
   el.querySelector('button').addEventListener('click', (e) => {
-    if (pledge(pet.PetID, 2)) { e.target.textContent = 'Pledged ✓'; e.target.disabled = true; }
+    if (pledge(pet.PetID, PLEDGE)) { e.target.textContent = 'Pledged ✓'; e.target.disabled = true; }
   });
   return el;
 }
-
 function renderGrid() {
-  const tier = $('tierFilter').value;
-  const q = $('search').value.trim().toLowerCase();
+  const tier = $('tierFilter').value, q = $('search').value.trim().toLowerCase();
   const list = state.pets.filter((p) =>
     (tier === 'all' || p.tier === tier) && (!q || p.PetID.toLowerCase().includes(q)));
   $('grid').innerHTML = '';
   list.slice(0, state.shown).forEach((p) => $('grid').appendChild(card(p)));
   $('more').style.display = list.length > state.shown ? 'block' : 'none';
   $('more').textContent = `Show more pets (${Math.min(state.shown, list.length)} of ${list.length})`;
-  const high = state.pets.filter((p) => p.tier === 'high').length;
   $('stats').innerHTML = `
     <div class="stat"><b>${state.pets.length}</b><span>catalogue pets scored by the notebook model</span></div>
-    <div class="stat"><b>${high}</b><span>high-urgency pets prioritised for matching</span></div>
-    <div class="stat"><b>0.681</b><span>grouped out-of-fold AUC (heuristic 0.565)</span></div>`;
+    <div class="stat"><b>${state.pets.filter((p)=>p.tier==='high').length}</b><span>high-urgency pets prioritised</span></div>
+    <div class="stat"><b>0.688</b><span>grouped out-of-fold AUC (heuristic 0.565)</span></div>`;
+  renderLedger();
 }
 
 function scoreFresh(values) {
   const m = state.model;
+  // 19 numeric codes + 3 text features + label-free shelter-size default = 23 features.
   const vec = [values.type, values.age, 307, 307, values.gender, 1, 1, 1,
     values.maturity, values.fur, values.vacc, 3, values.ster, values.health,
-    1, values.fee, 41326, 0, values.photo];
+    1, values.fee, 41326, 0, values.photo, m.rescuer_count_default];
   const desc = values.desc || '';
   vec.push(0, desc.length, desc.trim() ? desc.trim().split(/\s+/).length : 0);
   let z = m.intercept;
   for (let i = 0; i < vec.length; i++) z += ((vec[i] - m.mean[i]) / m.scale[i]) * m.coef[i];
   return sigmoid(z);
 }
+function coach(values) {
+  const desc = values.desc.trim();
+  const checks = [
+    { ok: values.photo >= 3, text: 'Add at least 3 clear photos — photo quality is associated with faster adoption.' },
+    { ok: desc.length >= 80, text: 'Write 80+ characters covering temperament, routine and why this pet needs a home.' },
+    { ok: values.vacc !== 3 && values.ster !== 3, text: 'Set vaccination and sterilisation to Yes/No instead of “Not sure”.' },
+  ];
+  const pct = Math.round(checks.filter((c) => c.ok).length / checks.length * 100);
+  return { pct, fixes: checks.filter((c) => !c.ok).map((c) => c.text) };
+}
 
 function init() {
-  loadLedger();
+  load();
   Promise.all([
     fetch('data/pets.json').then((r) => r.json()),
     fetch('data/browser_model.json').then((r) => r.json()),
   ]).then(([pets, model]) => {
-    state.pets = pets; state.model = model;
-    renderGrid();
+    state.pets = pets; state.model = model; renderGrid();
     $('tierFilter').addEventListener('change', () => { state.shown = 24; renderGrid(); });
     $('search').addEventListener('input', () => { state.shown = 24; renderGrid(); });
     $('more').addEventListener('click', () => { state.shown += 24; renderGrid(); });
@@ -110,34 +154,43 @@ function init() {
   $('freshForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const g = (id) => Number($(id).value);
-    const p = scoreFresh({
+    const values = {
       type: g('f_type'), age: g('f_age'), fee: g('f_fee'), photo: g('f_photo'),
       gender: g('f_gender'), vacc: g('f_vacc'), ster: g('f_ster'),
       health: g('f_health'), mat: g('f_mat'), fur: g('f_fur'), desc: $('f_desc').value,
-    });
-    const tier = p >= 0.65 ? 'high' : p >= 0.40 ? 'medium' : 'low';
+    };
+    const p = scoreFresh(values), tier = p >= 0.65 ? 'high' : p >= 0.40 ? 'medium' : 'low';
     const match = p >= 0.65 ? 3 : p >= 0.40 ? 2 : 1;
-    const r = $('freshResult');
-    r.hidden = false;
+    const c = coach(values);
+    if (c.pct === 100) { state.coach++; save(); }
+    const r = $('freshResult'); r.hidden = false;
     r.innerHTML = `<strong>Estimated rehoming urgency: ${(p * 100).toFixed(0)}%</strong>
       <span class="pill ${tier}">${tier}</span>
       <p>Suggested simulated sponsor match: <strong>RM ${match}</strong> for a verified share.
-      This score comes from the notebook's browser-deployable logistic model running locally in your browser.</p>
-      <button class="ghost" type="button" id="customPledge">Record simulated pledge (RM 2)</button>
-      <button class="ghost" type="button" id="builder">Unlock Profile Builder ($2 simulated donation)</button>
+         This score comes from the notebook's browser-deployable logistic model running locally.</p>
+      <p><strong>Profile completeness: ${c.pct}%</strong></p>
+      <div class="meter"><div style="width:${c.pct}%"></div></div>
+      <ol>${c.fixes.length ? c.fixes.map((f) => `<li>${f}</li>`).join('') :
+        '<li>All three coach checks pass — this profile is ready to share.</li>'}</ol>
+      <p><button class="ghost" type="button" id="customPledge">Record simulated pledge (RM 2)</button>
+      <button class="ghost" type="button" id="builder">Unlock Profile Builder ($2 simulated)</button></p>
       <div id="builderOut"></div>`;
-    $('customPledge').addEventListener('click', () => pledge('custom:' + Math.round(p * 1000), 2));
+    $('customPledge').addEventListener('click', () => pledge('custom:' + Math.round(p * 1000), PLEDGE));
     $('builder').addEventListener('click', () => {
-      const html = `<div class="adopt-card"><h3>Adopt me</h3><p>Age ${g('f_age')} months · urgency ${tier}</p></div>`;
-      $('builderOut').innerHTML = `<p class="muted">Premium feature unlocked (simulated donation). Copy this adoption-page snippet:</p>
-        <textarea rows="3" readonly>${html.replace(/</g, '&lt;')}</textarea>`;
-      state.funds += 2; saveLedger();
+      const snippet = `<div class="adopt-card"><h3>Adopt me</h3>` +
+        `<p>Age ${values.age} months · urgency ${tier} · &#10003; verified badge</p>` +
+        `<p>Photos: ${values.photo} · views: 0 · simulated sponsor match RM ${match}</p></div>`;
+      $('builderOut').innerHTML = `<p class="muted">Premium unlocked (simulated donation). Included: verified badge,
+        multi-photo card, share card with view counter and basic analytics snippet.</p>
+        <textarea rows="4" readonly>${snippet.replace(/</g, '&lt;')}</textarea>`;
+      state.funds += 2; state.match += 0; save();
     });
   });
 
   $('reset').addEventListener('click', () => {
     localStorage.removeItem('sc_ledger');
-    state.funds = 0; state.match = 0; state.pledges = {}; state.stamps = [];
+    Object.assign(state, { funds: 0, match: 0, pledges: {}, actions: [], coach: 0,
+      dailyDay: today(), dailyCount: 0, pool: POOL_PER_DAY, stamps: [] });
     renderLedger(); renderGrid(); toast('Simulated session reset.');
   });
 }

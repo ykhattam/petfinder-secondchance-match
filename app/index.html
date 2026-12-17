@@ -10,7 +10,7 @@
   <div class="demo-banner">DEMO — all pledges, sponsor matches and payouts are simulated. No real payment is taken.</div>
   <header class="site">
     <div class="brand"><span class="paw">&#128062;</span> SecondChance Match</div>
-    <nav><a href="#match">Match a pet</a><a href="#fresh">Fresh profile</a><a href="#ledger">Where funds go</a></nav>
+    <nav><a href="#match">Match a pet</a><a href="#fresh">Listing coach</a><a href="#ledger">Ledger</a><a href="#impact">Impact</a><a href="#cost">Cost</a></nav>
   </header>
 
   <main>
@@ -18,7 +18,8 @@
       <div>
         <h1>Turn a scroll into sponsor funding for a rescue pet.</h1>
         <p>Every pet below has a <strong>rehoming urgency score</strong> from a validated model. Pick a pet,
-           pledge a simulated micro-donation, and a simulated sponsor matches each verified action.</p>
+           pledge a simulated micro-donation, and a simulated sponsor matches each verified action —
+           inside a declared daily pool.</p>
         <p class="muted">The score predicts how slowly a pet was adopted in historical data — not a donation amount.
            Funds and payment hooks in this demo are simulated.</p>
       </div>
@@ -38,15 +39,19 @@
           <label>Find PetID <input id="search" placeholder="e.g. 745bd4228"></label>
         </div>
       </div>
+      <p class="muted">Simulated sponsor pool remaining today: <strong id="pool">RM 100</strong> ·
+         per-device daily cap: 2 verified pledges · one pledge per pet per device · max 3 pledges/minute.</p>
       <div class="grid" id="grid"></div>
       <button class="more" id="more">Show more pets</button>
     </section>
 
     <section id="fresh" class="panel">
-      <h2>Test the model on a fresh profile</h2>
-      <p class="muted">Runs the notebook's lightweight logistic model entirely in your browser — no server, no API call.
-         This is the deployable fresh-input model (OOF AUC 0.614); the catalogue above uses cached
-         HistGradientBoosting scores (OOF AUC 0.681).</p>
+      <h2>Free listing coach — test the model on a fresh profile</h2>
+      <p class="muted">Runs the notebook's lightweight logistic model entirely in your browser — no server, no API call,
+         no photo upload. It also suggests three concrete profile fixes. Photo quality and profile detail are
+         <em>associated with</em> faster adoption in published observational studies, not proven to cause it
+         (<a href="https://www.tandfonline.com/doi/abs/10.1080/10888705.2014.982796" target="_blank" rel="noopener">Lampe &amp; Witte 2015</a>,
+         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7022657/" target="_blank" rel="noopener">Picture Perfect Pups 2020</a>).</p>
       <form id="freshForm" class="form">
         <label>Species <select id="f_type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
         <label>Age (months) <input id="f_age" type="number" min="0" max="300" value="8" required></label>
@@ -65,23 +70,52 @@
     </section>
 
     <section id="ledger" class="panel">
-      <h2>Where the (simulated) funds go</h2>
+      <h2>Bounded, auditable match ledger (simulated)</h2>
+      <p class="muted">A pledges → verified → paid state machine. Real corporate matching is verified before
+         disbursement and paid in batches
+         (<a href="https://doublethedonation.com/matching-gift-process" target="_blank" rel="noopener">Double the Donation</a>);
+         this demo mimics that shape without moving money.</p>
       <div class="ledger-grid">
-        <div><span class="big" id="totalFunds">RM 0</span><br><span class="muted">simulated funds raised this session</span></div>
-        <div><span class="big" id="matchFunds">RM 0</span><br><span class="muted">simulated sponsor match (RM1 per verified action)</span></div>
-        <div><span class="big">RM 0&ndash;1.50</span><br><span class="muted">estimated monthly hosting + inference per 1,000 users</span></div>
+        <div><span class="big" id="totalFunds">RM 0</span><br><span class="muted">simulated funds paid out</span></div>
+        <div><span class="big" id="matchFunds">RM 0</span><br><span class="muted">simulated sponsor match</span></div>
+        <div><span class="big" id="stateCounts">0 / 0 / 0</span><br><span class="muted">pledged / verified / paid</span></div>
+        <div><span class="big" id="poolBig">RM 100</span><br><span class="muted">declared daily sponsor pool</span></div>
       </div>
-      <p class="muted">Illustrative split of each pledge: 60% PetFinder.my, 30% the listing shelter, 10% the individual rescuer.
-         Safeguards in this demo: one pledge per pet per device, max three pledges per minute, device token check —
-         these are simulated verifications, not a real payment or identity system.</p>
+      <ul id="actions" class="actions"></ul>
       <p><button id="reset" class="ghost">Reset simulated session</button></p>
+    </section>
+
+    <section id="impact" class="panel">
+      <h2>Impact dashboard (simulated)</h2>
+      <div class="ledger-grid">
+        <div><span class="big" id="impFunds">RM 0</span><br><span class="muted">funds unlocked for animals</span></div>
+        <div><span class="big" id="impCoach">0</span><br><span class="muted">listing profiles improved</span></div>
+        <div><span class="big" id="impPets">0</span><br><span class="muted">high-urgency pets prioritised</span></div>
+      </div>
+      <h3>Sponsor leaderboard (simulated)</h3>
+      <ol id="sponsors" class="sponsors"></ol>
+    </section>
+
+    <section id="cost" class="panel">
+      <h2>Cost &amp; impact methodology — one screen</h2>
+      <table class="cost">
+        <tr><th>Item</th><th>Per 1,000 active users</th><th>Basis</th></tr>
+        <tr><td>Static hosting</td><td>RM 0</td><td><a href="https://pages.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Pages</a> free tier</td></tr>
+        <tr><td>Inference</td><td>RM 0</td><td>cached scores + <a href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener">browser-side</a> logistic model</td></tr>
+        <tr><td>KV / ledger (simulated)</td><td>RM 0&ndash;0.50</td><td>free tier until cap; hard spend cap on any gated endpoint</td></tr>
+        <tr><td>Domain (optional)</td><td>RM 0&ndash;1.50</td><td>annualised</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>RM 0&ndash;2.00</strong></td><td>plan assumptions, not measured counters</td></tr>
+      </table>
+      <p class="muted">Funds are simulated, so no measured conversion is claimed. Sensitivity at 0.5%/1%/5%
+         conversion of 1,000 users with RM1&ndash;2 pledges: roughly RM5 / RM20 / RM100 simulated funds.</p>
     </section>
   </main>
 
   <footer>
     <p>Data: competition starter catalogue + historical PetFinder adoption outcomes from a public Kaggle dataset.
-       Validation: StratifiedGroupKFold(5) by shelter, out-of-fold AUC 0.681 vs 0.565 heuristic and 0.614 browser model,
-       ECE 0.020. The notebook is attached to the Writeup. Open-source license: MIT (code) / CC BY 4.0 (writeup).</p>
+       Validation: StratifiedGroupKFold(5) by shelter with a label-free shelter-size feature; out-of-fold AUC and
+       ECE are printed in the attached notebook and shown in the Writeup. Open-source license: MIT (code) /
+       CC BY 4.0 (writeup). No credentials in public artifacts.</p>
   </footer>
   <script src="app.js" defer></script>
 </body>

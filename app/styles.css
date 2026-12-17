@@ -47,4 +47,17 @@ select,input,textarea { font:inherit; font-size:14px; padding:8px 10px; border:1
 .big { font-size:28px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
 footer { border-top:1px solid var(--line); padding:24px 5vw 40px; font-size:12px; color:var(--muted); max-width:1080px; margin:auto; }
 .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 18px; border-radius:8px; font-size:14px; z-index:10; }
+.pill.pledged { background:#eceff2; color:#55636e; }
+.pill.verified { background:#e6f0ff; color:#1d4f91; }
+.pill.paid { background:#e2efdf; color:#2f6b32; }
+.actions { list-style:none; padding:0; max-height:170px; overflow:auto; }
+.actions li { padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; }
+.sponsors { color:var(--muted); font-size:14px; }
+.cost { width:100%; border-collapse:collapse; font-size:14px; }
+.cost th,.cost td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+.cost th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+.cost a { color:var(--accent); }
+.meter { height:9px; border-radius:99px; background:#eceff2; overflow:hidden; margin:6px 0 12px; }
+.meter div { height:100%; background:var(--accent); transition:width .3s; }
+.result ol { margin:6px 0 12px; padding-left:20px; color:var(--muted); font-size:14px; }
 @media (max-width:760px) { .hero { grid-template-columns:1fr; } h1 { font-size:30px; } }

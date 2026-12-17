@@ -1,38 +1,45 @@
-# Error analysis (generated from grouped OOF predictions, 2026-12-16)
+# Error analysis (generated from grouped OOF predictions)
 
-Source: `outputs/metrics.json`. Validation: StratifiedGroupKFold(5) by `RescuerID`;
-train and served shelters are disjoint (zero overlap).
+Source: `outputs/metrics.json` from the executed public Kaggle notebook.
+Validation: StratifiedGroupKFold(5) by `RescuerID`; train and served shelters are
+disjoint (zero overlap). Figures are environment-specific (sklearn 1.6.1 on Kaggle).
 
 ## Aggregate
 
 | Model | AUC | Log-loss | Brier | ECE |
 | :--- | ---: | ---: | ---: | ---: |
 | Heuristic (age + fee - photos) | 0.565 | 0.982 | 0.309 | 0.226 |
-| Browser logistic | 0.614 | 0.673 | 0.240 | 0.014 |
-| HistGradientBoosting | 0.681 | 0.641 | 0.225 | 0.020 |
+| Browser logistic | 0.614 | 0.674 | 0.240 | 0.017 |
+| HistGradientBoosting | 0.688 | 0.638 | 0.223 | 0.017 |
 
-Per-fold HistGB AUC: 0.693, 0.669, 0.670, 0.681, 0.694 (spread ~0.025).
+Per-fold HistGB AUC: 0.693, 0.671, 0.678, 0.692, 0.705 (spread ~0.034).
 
 ## Slices
 
 | Slice | n | AUC | ECE | Note |
 | :--- | ---: | ---: | ---: | :--- |
-| Dog | 8,132 | 0.689 | 0.026 | stronger |
-| Cat | 6,861 | 0.663 | 0.018 | slightly weaker |
-| Age 0–3 months | 7,952 | 0.622 | 0.030 | weakest large slice |
-| Age 4–12 months | 4,259 | 0.664 | 0.018 | |
-| Age 13+ months | 2,782 | 0.713 | 0.021 | strongest |
-| Zero photos | 341 | 0.676 | 0.058 | higher calibration error; small slice |
-| 3+ photos | 9,059 | 0.676 | 0.022 | |
+| Dog | 8,132 | 0.692 | 0.028 | stronger |
+| Cat | 6,861 | 0.673 | 0.016 | slightly weaker |
+| Age 0–3 months | 7,952 | 0.635 | 0.023 | weakest large slice |
+| Age 4–12 months | 4,259 | 0.668 | 0.019 | |
+| Age 13+ months | 2,782 | 0.715 | 0.020 | strongest |
+| Zero photos | 341 | 0.676 | 0.082 | higher calibration error; small slice |
+| 3+ photos | 9,059 | 0.682 | 0.020 | |
+
+## Experiments deliberately not shipped
+
+- Out-of-fold breed1+breed2 target encoding (smoothing 20): no AUC change on top of the
+  shelter-size feature; added complexity without gain.
+- Rank-averaged HistGB + ExtraTrees + logistic ensemble: OOF AUC 0.689 versus 0.696 locally for
+  the single HistGB, and worse ECE. Rejected.
+- The label-free, transductive shelter-size count was the one change that helped
+  (0.681 -> 0.688 in the public notebook) and is kept.
 
 ## Honest limitations
 
-- Historical adoption speed is used as a proxy for rehoming urgency; it is not a
-  donation label and no such labels exist in the starter data.
-- Young pets are the weakest large slice; the zero-photo slice has elevated
-  calibration error (ECE 0.058) and should be treated as lower confidence.
+- Historical adoption speed is a proxy for rehoming urgency, not a donation label.
+- Young pets are the weakest large slice; the zero-photo slice has elevated calibration
+  error (ECE 0.082) and should be treated as lower confidence.
 - Fee distribution differs (train 0–3000, served 0–1500) — a documented shift.
-- No rescuer-level features beyond the grouping ID are available in the training
-  source, so the served "new shelter" setting cannot be personalised further.
-
-All figures above are from the executed public Kaggle notebook (sklearn 1.6.1).
+- Shelter-size count uses train+test IDs without labels; a fresh typed profile uses an
+  exported median default.
