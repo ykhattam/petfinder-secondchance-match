@@ -1,6 +1,8 @@
 # Demo video script — target <= 3:00
 
-Record at 1280x720 or better, voice-over or on-camera. No flashy editing: the rubric says
+A completed 1:41 recording exists at `../media/demo_walkthrough.mp4`: real browser
+interactions, flite-synthesised narration and burned-in captions. Upload it to YouTube
+(or re-record with a human voice using the timings below). No flashy editing: the rubric says
 "Flashy video editing earns no extra points". Show the real system, no speed-up, real data.
 
 | Time | On screen | Say |

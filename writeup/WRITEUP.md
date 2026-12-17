@@ -16,7 +16,9 @@ not a badge on it.
 Static website: https://ykhattam.github.io/petfinder-secondchance-match/ .
 Code: https://github.com/ykhattam/petfinder-secondchance-match .
 Reproducible notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv .
-Demo video (<=3 min): [YOUTUBE URL — TODO before submission].
+Demo video (<=3 min): [YOUTUBE URL — TODO before submission]. An upload-ready
+1:41 recording with real interactions is in the public repo at
+`media/demo_walkthrough.mp4` (screenshots in `media/screenshots/`).
 
 ## Data and how it is used
 
