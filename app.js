@@ -111,7 +111,7 @@ function renderGrid() {
   $('more').textContent = `Show more pets (${Math.min(state.shown, list.length)} of ${list.length})`;
   $('stats').innerHTML = `
     <div class="stat"><b>${state.pets.length}</b><span>catalogue pets scored by the notebook model</span></div>
-    <div class="stat"><b>${state.pets.filter((p)=>p.tier==='high').length}</b><span>high-urgency pets prioritised</span></div>
+    <div class="stat"><b>${state.pets.filter((p)=>p.tier==='high').length}</b><span>high-risk pets prioritised</span></div>
     <div class="stat"><b>0.758</b><span>grouped out-of-fold AUC (heuristic 0.630)</span></div>`;
   renderLedger();
 }
@@ -176,7 +176,7 @@ function init() {
     const c = coach(values);
     if (c.pct === 100) { state.coach++; save(); }
     const r = $('freshResult'); r.hidden = false;
-    r.innerHTML = `<strong>Estimated rehoming urgency: ${(p * 100).toFixed(0)}%</strong>
+    r.innerHTML = `<strong>Estimated long-stay risk: ${(p * 100).toFixed(0)}%</strong>
       <span class="pill ${tier}">${tier}</span>
       <p>Suggested simulated sponsor match: <strong>RM ${match}</strong> for a verified share.
          This score comes from the notebook's browser-deployable logistic model running locally.</p>
