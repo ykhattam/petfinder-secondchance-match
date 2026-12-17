@@ -118,9 +118,15 @@ function renderGrid() {
 
 function scoreFresh(values) {
   const m = state.model;
+  if (!m || !Array.isArray(m.coef) || m.coef.length !== 23 ||
+      !Array.isArray(m.mean) || !Array.isArray(m.scale) ||
+      typeof m.rescuer_count_default !== 'number') {
+    toast('Browser model data is out of date — reload the page.');
+    return NaN;
+  }
   // 19 numeric codes + 3 text features + label-free shelter-size default = 23 features.
   const vec = [values.type, values.age, 307, 307, values.gender, 1, 1, 1,
-    values.maturity, values.fur, values.vacc, 3, values.ster, values.health,
+    values.mat, values.fur, values.vacc, 3, values.ster, values.health,
     1, values.fee, 41326, 0, values.photo, m.rescuer_count_default];
   const desc = values.desc || '';
   vec.push(0, desc.length, desc.trim() ? desc.trim().split(/\s+/).length : 0);
@@ -159,7 +165,13 @@ function init() {
       gender: g('f_gender'), vacc: g('f_vacc'), ster: g('f_ster'),
       health: g('f_health'), mat: g('f_mat'), fur: g('f_fur'), desc: $('f_desc').value,
     };
-    const p = scoreFresh(values), tier = p >= 0.65 ? 'high' : p >= 0.40 ? 'medium' : 'low';
+    const p = scoreFresh(values);
+    if (!Number.isFinite(p)) {
+      const r = $('freshResult'); r.hidden = false;
+      r.innerHTML = '<strong>Model data unavailable — please reload the page.</strong>';
+      return;
+    }
+    const tier = p >= 0.65 ? 'high' : p >= 0.40 ? 'medium' : 'low';
     const match = p >= 0.65 ? 3 : p >= 0.40 ? 2 : 1;
     const c = coach(values);
     if (c.pct === 100) { state.coach++; save(); }
