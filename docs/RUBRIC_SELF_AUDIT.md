@@ -25,8 +25,8 @@ Status legend: DONE / PARTIAL / TODO. B2 becomes PASS only when all links resolv
 - [x] DONE (local) — Catalogue of 3,972 fresh-input pets; filters and search; local HTTP test all assets 200.
 - [x] DONE — Fresh-input form scores typed profiles with exported notebook coefficients (client-side).
 - [x] DONE — Edge cases: missing Name/Description, zero photos, extreme Fee/Age handled in pipeline.
-- [x] PARTIAL — Public live URL required; currently only local server on port 8765. NOTE.
-- [x] PARTIAL — Public Kaggle notebook generated (`notebook/petfinder_urgency.ipynb`), not yet uploaded. NOTE.
+- [x] DONE — Public live URL: https://ykhattam.github.io/petfinder-secondchance-match/ (all assets HTTP 200).
+- [x] DONE — Public Kaggle notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv (pushed, run status check pending).
 
 ## Operating Cost & Margin — 10%
 

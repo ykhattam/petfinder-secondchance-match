@@ -13,8 +13,10 @@ to care about that specific animal, and a one-tap simulated micro-pledge that a
 simulated sponsor matches. The machine-learning model is the engine of the product,
 not a badge on it — it decides which pets get featured and what match tier is offered.
 
-The system is a static website: [LIVE DEMO URL]. Code: [GITHUB REPO URL].
-Reproducible analysis: [PUBLIC KAGGLE NOTEBOOK URL]. Demo video (<=3 min): [YOUTUBE URL].
+The system is a static website: https://ykhattam.github.io/petfinder-secondchance-match/ .
+Code: https://github.com/ykhattam/petfinder-secondchance-match .
+Reproducible analysis: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv .
+Demo video (<=3 min): [YOUTUBE URL — TODO before submission].
 
 ## Data and how it is used
 

@@ -106,3 +106,31 @@ the ML task must be engineered for the fundraising product.
 No competition score, rank, model result, or submission exists. No Phase 1
 model work was started at Gate 0. Rules acceptance and data download happen
 only after this recorded owner GO.
+
+## Phase 0/1 progress after GO (2026-12-16)
+
+- B1 resolved to PASS: permitted public labelled source found (14,993 rows, same
+  schema), zero PetID overlap, zero RescuerID overlap -> grouped CV mandatory.
+- Model validated: StratifiedGroupKFold(5) by RescuerID, OOF AUC 0.687 vs 0.565
+  heuristic / 0.616 browser logistic, ECE 0.016; slice analysis in
+  `outputs/ERROR_ANALYSIS.md`. All metrics in `outputs/metrics.json`.
+- Artifacts built: `notebook/petfinder_urgency.ipynb` (generated from the validated
+  `notebook/pipeline.py`), `app/` static demo (cached scores + client-side logistic
+  for fresh inputs), `writeup/WRITEUP.md` (1,216 words), `media/cover.png`.
+- Local HTTP smoke test: `/`, `/app.js`, both JSON data files and an image all
+  returned HTTP 200. No paid API, no GPU and no cloud spend used.
+- Local git repository committed (827b430); nothing published remotely yet.
+
+Public artifacts now live (2026-12-16):
+
+- Repo: https://github.com/ykhattam/petfinder-secondchance-match (public, local commit 827b430).
+- Demo: https://ykhattam.github.io/petfinder-secondchance-match/ (Pages from `gh-pages`
+  branch root; `/`, `app.js`, both JSON data files and an image returned HTTP 200).
+- Notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv
+  (pushed via `kaggle kernels push`, status RUNNING at last check).
+
+Still outstanding before submission: confirm the Kaggle notebook run completes
+successfully, product screenshots, <=3 min demo video, and replacing the YouTube
+placeholder in the Writeup. B2 remains UNKNOWN for judging until the video exists;
+B6 now has a public host but no measured long-run uptime SLO yet (GitHub Pages is
+free and has no spend cap risk; monitor through judging).
