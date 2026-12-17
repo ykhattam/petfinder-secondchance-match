@@ -111,8 +111,8 @@ only after this recorded owner GO.
 
 - B1 resolved to PASS: permitted public labelled source found (14,993 rows, same
   schema), zero PetID overlap, zero RescuerID overlap -> grouped CV mandatory.
-- Model validated: StratifiedGroupKFold(5) by RescuerID, OOF AUC 0.687 vs 0.565
-  heuristic / 0.616 browser logistic, ECE 0.016; slice analysis in
+- Model validated: StratifiedGroupKFold(5) by RescuerID, OOF AUC 0.681 vs 0.565
+  heuristic / 0.614 browser logistic, ECE 0.020; slice analysis in
   `outputs/ERROR_ANALYSIS.md`. All metrics in `outputs/metrics.json`.
 - Artifacts built: `notebook/petfinder_urgency.ipynb` (generated from the validated
   `notebook/pipeline.py`), `app/` static demo (cached scores + client-side logistic

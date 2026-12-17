@@ -90,10 +90,11 @@ display(scores.sort_values("urgency_prob", ascending=False).head(8))
 
 conclusion = """## Results and honest limitations
 
-- Grouped out-of-fold AUC **0.687** for HistGradientBoosting vs **0.565** heuristic
-  and **0.616** logistic model; log-loss 0.638 and ECE 0.016 (well calibrated).
-- Weakest slices: young pets (<=3 months, AUC 0.633) and pets with zero photos
-  (AUC 0.640, ECE 0.089 — overconfident). These are reported, not hidden.
+- Grouped out-of-fold AUC **0.681** for HistGradientBoosting vs **0.565** heuristic
+  and **0.614** logistic model; log-loss 0.641 and ECE 0.020 (well calibrated).
+  Exact values are environment-dependent; the public Kaggle run printed the numbers above.
+- Weakest slices: young pets (<=3 months, AUC 0.622) and pets with zero photos
+  (ECE 0.058, n=341). These are reported, not hidden.
 - Train and test shelters are disjoint (zero RescuerID overlap), so grouped CV
   estimates deployment to a new shelter. Fee range differs (train 0–3000, test 0–1500).
 - The model predicts historical adoption speed, **not** donation propensity. Funds

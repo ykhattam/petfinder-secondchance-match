@@ -53,16 +53,16 @@ therefore be optimistic. We use `StratifiedGroupKFold(5)` grouped on `RescuerID`
 | :--- | ---: | ---: | ---: | ---: |
 | Constant prevalence (0.497) | 0.500 | 0.693 | 0.250 | 0.000 |
 | Heuristic (age + fee - photos) | 0.565 | 0.982 | 0.309 | 0.226 |
-| Logistic regression (browser-deployable) | 0.616 | 0.673 | 0.240 | 0.015 |
-| HistGradientBoosting (catalogue scores) | **0.687** | **0.638** | **0.223** | **0.016** |
+| Logistic regression (browser-deployable) | 0.614 | 0.673 | 0.240 | 0.014 |
+| HistGradientBoosting (catalogue scores) | **0.681** | **0.641** | **0.225** | **0.020** |
 
-Per-fold HistGradientBoosting AUC ranges 0.670–0.709. The model clears both baselines
-by a wide margin and is well calibrated (ECE 0.016), so its probabilities can be used
+Per-fold HistGradientBoosting AUC ranges 0.669–0.694. The model clears both baselines
+by a wide margin and is well calibrated (ECE 0.020), so its probabilities can be used
 as match tiers rather than just a ranking.
 
-Slice error analysis is reported rather than hidden: AUC is 0.693 for dogs, 0.671 for
-cats, **0.633 for pets aged 0–3 months**, 0.663 for 4–12 months, 0.716 for 13+, and
-**0.640 for pets with zero photos** (ECE 0.089 — overconfident on that small slice,
+Slice error analysis is reported rather than hidden: AUC is 0.689 for dogs, 0.663 for
+cats, **0.622 for pets aged 0–3 months**, 0.664 for 4–12 months, 0.713 for 13+, and
+**0.676 for pets with zero photos** (ECE 0.058 — higher calibration error on a small slice,
 n=341). Fee ranges also differ between train (0–3000) and served data (0–1500), a
 documented distribution shift. Seeds, input hashes, package versions and fold sizes
 are recorded in the notebook.
@@ -117,8 +117,8 @@ conversion or real donations.
 
 - Adoption speed is a proxy for urgency, not a donation predictor; it is trained on
   historical shelters and served on different ones.
-- Young and photo-less pets are the weakest slices; zero-photo predictions are
-  overconfident.
+- Young pets are the weakest large slice (AUC 0.622); the zero-photo slice has
+  elevated calibration error (ECE 0.058).
 - The external training dataset is a public historical dataset with no rescuer
   analytics beyond `RescuerID`; a richer live feed would need a separate agreement.
 - The demo is deliberately simulated: real payments, identity verification and
