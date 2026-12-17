@@ -17,7 +17,10 @@ Status legend: DONE / PARTIAL / TODO. B2 becomes PASS only when all links resolv
 
 - [x] DONE — User action -> simulated pledge -> simulated sponsor match -> ledger (`app/app.js`).
 - [x] DONE — Payer and 60/30/10 money path explained in `writeup/WRITEUP.md`.
-- [x] DONE — Bot/abuse safeguards: dedupe, 3/min rate limit, device token (`app/app.js`).
+- [x] DONE — Bot/abuse safeguards: dedupe, 3/min velocity, 2/day device cap, declared RM100
+  sponsor pool, pledged→verified→paid state machine (`app/app.js`).
+- [x] DONE — Listing coach with three concrete fixes + non-causal citations; impact dashboard;
+  tangible premium share card. Sources in `docs/RESEARCH_NOTES.md`.
 - [x] DONE — No live PetFinder scraping; digital-only; no physical logistics.
 
 ## Functionality & UX — 20%
