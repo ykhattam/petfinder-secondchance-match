@@ -1,0 +1,35 @@
+# Commands
+kaggle datasets list -s "petfinder adoption"
+kaggle datasets files datuman/petfinder-adoption-tabular-only-tables
+kaggle datasets download datuman/petfinder-adoption-tabular-only-tables -f train.csv -p /mnt/data/tmp/opencode/petfinder_external/tabular --unzip
+python3 - <<'PY' (overlap and schema checks)
+tr=pd.read_csv('.../tabular/train.csv'); te=pd.read_csv('.../test/test.csv')
+...
+PY
+
+# Output (verbatim essentials)
+Public dataset: datuman/petfinder-adoption-tabular-only-tables, train.csv 6,690,166 bytes.
+train.csv shape (14993, 24)
+columns ['Type','Name','Age','Breed1','Breed2','Gender','Color1','Color2','Color3',
+ 'MaturitySize','FurLength','Vaccinated','Dewormed','Sterilized','Health','Quantity',
+ 'Fee','State','RescuerID','VideoAmt','Description','PetID','PhotoAmt','AdoptionSpeed']
+AdoptionSpeed {0:410, 1:3090, 2:4037, 3:3259, 4:4197}
+unique RescuerID 5595; nulls Name 1265, Description 13
+PetID overlap train/test: 0
+RescuerID overlap train/test: 0
+train RescuerID max group size: 459
+test PhotoAmt nulls 0, train PhotoAmt nulls 0
+train Fee range 0..3000, test Fee range 0..1500
+urgent rate (AdoptionSpeed>=3): 0.4972987394117255
+
+# Interpretation
+A permitted external source (public Kaggle dataset, no cost, equally available)
+supplies labels in exactly the competition test schema. The starter test set is
+unlabelled and is used as fresh serving inputs / demo catalogue. No PetID overlap
+means no direct leakage. RescuerID is disjoint between train and test, so the
+serving setting is "new shelter" and validation MUST use StratifiedGroupKFold on
+RescuerID rather than a random split. Fee range differs (train up to 3000, test
+up to 1500) - a distribution-shift note for error analysis. Text columns have
+nulls requiring an explicit ingestion rule. Prohibited paths remain: no scraping
+the live PetFinder site, no hand-labelling validation/test records, no secrets in
+attached artifacts.

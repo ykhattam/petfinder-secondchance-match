@@ -1,0 +1,17 @@
+{
+  "check": "B5 - submission format and cadence",
+  "verdict": "PASS",
+  "date": "2026-12-16",
+  "basis": [
+    "Cadence: one Writeup per team; it can be unsubmitted, edited and resubmitted until the deadline. No daily submission limit unlike ranked competitions.",
+    "Deadline independently confirmed by CLI: 2027-02-28 23:59:59 (UTC per Overview). Today 2026-12-16 -> ~73 days remaining.",
+    "Team size <=5; mergers allowed before the team merger deadline; each team allowed one submission.",
+    "No public/private leaderboard split exists (no leaderboards for hackathons), so the usual LB-overfitting risk does not apply."
+  ],
+  "caveats": [
+    "The rules reference an 'Entry Deadline' and 'Team Merger Deadline' but the Overview Timeline only lists start/close/winners. Treat those dates as UNKNOWN until confirmed on the competition site.",
+    "Demo links and notebooks must stay online through judging, not just until the submission deadline."
+  ],
+  "evidence": ["evidence/cli_2026-12-16.txt", "evidence/page_capture_2026-12-16.md"],
+  "commands": ["kaggle competitions list -s petfinder"]
+}

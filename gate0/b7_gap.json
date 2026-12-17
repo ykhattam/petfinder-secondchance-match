@@ -1,0 +1,15 @@
+{
+  "check": "B7 - benchmark-to-top gap / rank economics",
+  "verdict": "UNKNOWN",
+  "date": "2026-12-16",
+  "adaptation": "No leaderboard, benchmark model, or numeric score exists. Adapted question: is success absolute (rubric) or field-relative (rank), and is there a feedback loop?",
+  "basis": [
+    "Page: 'There will be no leaderboards for Hackathon Competitions.' No public score, no benchmark, no top score - the classic benchmark->top gap is undefined.",
+    "Success is absolute against published rubric anchors, so there is no saturated-metric rank lottery; this is favourable.",
+    "Cost of the missing feedback loop: we cannot measure where we stand before judging. Only prior public PetFinder competitions (Pawpularity, Adoption Prediction, both on Kaggle) can serve as method references.",
+    "Field density is early and thin: 1,406 entrants / 32 teams on the page; CLI teamCount=32, userRank=0, userHasEntered=False. It will grow before February."
+  ],
+  "resolve_by": "Use a rubric self-audit (B2) plus public prior-art review as the proxy feedback loop; revisit field density near the deadline. Do not claim a score or rank for this competition.",
+  "evidence": ["evidence/cli_2026-12-16.txt", "evidence/page_capture_2026-12-16.md"],
+  "commands": ["kaggle competitions list -s petfinder"]
+}

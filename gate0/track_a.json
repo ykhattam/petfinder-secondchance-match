@@ -1,0 +1,19 @@
+{
+  "check": "Track A - kill switch",
+  "verdict": "PROCEED",
+  "date": "2026-12-16",
+  "question": "Can we stop cleanly at any point with no spend and no sunk calendar?",
+  "basis": [
+    "No local paid compute committed: no GPU job, no API spend, no cloud instance started for this competition.",
+    "No rules accepted (CLI userHasEntered=False), no team merged, no submission made, no project code written.",
+    "Stopping today costs zero credits and releases no reserved calendar block; the only artifact is this gate0/ record.",
+    "The competition explicitly encourages cheap classical ML / client-side inference and has a dedicated near-zero-cost award, so a low-spend path exists if a later GO is given."
+  ],
+  "caveats": [
+    "Accepting the rules is a legally binding agreement and is NOT reversible as a clean stop; it remains an owner decision and has not been taken.",
+    "If we ever win, the winner license (MIT/Apache-2.0 code, CC BY 4.0 writeup) and public writeup are irrevocable publication obligations - a decision at win time, not a sunk cost now.",
+    "A live demo must stay online through judging (anticipated 2027-04-30); a decision to host something creates a small ongoing obligation, so keep the demo static/capped until a GO."
+  ],
+  "evidence": ["evidence/cli_2026-12-16.txt", "evidence/page_capture_2026-12-16.md", "evidence/q1_slot_2026-12-16.txt"],
+  "commands": ["date -u", "kaggle competitions list -s petfinder"]
+}

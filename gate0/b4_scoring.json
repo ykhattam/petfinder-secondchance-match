@@ -1,0 +1,18 @@
+{
+  "check": "B4 - scoring weights and horizons",
+  "verdict": "PASS",
+  "date": "2026-12-16",
+  "basis": [
+    "Weights published: Data Science & Modeling 30%, Impact & Viability 30%, Functionality & UX 20%, Operating Cost & Margin 10%, Writeup & Demo Video 10% = 100.",
+    "Exact scaling rule published: each category graded 0-4, contribution = grade/4 x weight; worked example given (3 in DS&M = 22.5 of 30).",
+    "Anchors 4/3/2/1/0 published per category (e.g. 4 = strong quantitative validation + reliable live system + realistic cost numbers; 1 = bolted-on analytics, flaky demo, unrealistic fundraising math; 0 = missing evidence, broken demo, no real analytical work).",
+    "Two-stage process published: video screen shortlists Top 100, then technical scoring across all five categories."
+  ],
+  "strategic_notes": [
+    "DS + Impact = 60% of points; a defensible validation and a believable path from user action to money matter more than polish.",
+    "Operating Cost is only 10% of the rubric but carries a separate $5,000 Budget Deployment Award - high return for near-zero-cost design.",
+    "The video screen is a binary gate: without a clear <=3 min demo showing the system on fresh inputs, the other 100 points are never scored."
+  ],
+  "evidence": ["evidence/page_capture_2026-12-16.md"],
+  "commands": []
+}

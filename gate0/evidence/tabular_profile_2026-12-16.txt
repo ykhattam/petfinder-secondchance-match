@@ -1,0 +1,31 @@
+# Command
+python3 - <<'PY'
+import pandas as pd
+p="/mnt/data/tmp/opencode/petfinder_data/petfinder-adoption-prediction/test/test.csv"
+df=pd.read_csv(p)
+... (shape, dtypes, nulls, value counts)
+PY
+
+# Output (verbatim essentials)
+shape (3972, 23)
+columns ['Type','Name','Age','Breed1','Breed2','Gender','Color1','Color2','Color3',
+         'MaturitySize','FurLength','Vaccinated','Dewormed','Sterilized','Health',
+         'Quantity','Fee','State','RescuerID','VideoAmt','Description','PetID','PhotoAmt']
+nulls: Name 414, Description 1
+Type counts {1: 2100, 2: 1872}
+unique PetID 3972, unique RescuerID 1518
+Age: min 0, max 156, median 4
+PhotoAmt: 0->114, 1->940, 2->655, 3->694, 4->491, 5->488, ... 30->3
+Fee: mean 21.77, std 79.28, min 0, median 0, 75% 0, max 1500
+State top5: 41326->1833, 41401->1072, 41327->510, 41330->147, 41336->127
+sample_submission.csv header: PetID,AdoptionSpeed (all example values 0)
+
+# Interpretation
+The provided table is the historical adoption competition's TEST split: no
+AdoptionSpeed labels are present in test.csv; the only target column is in the
+sample submission template. Any supervised model needs labels from elsewhere in
+the bundle (train files would sort after test_metadata alphabetically and were
+not reached by the capped 100-page manifest) or from a permitted historical
+PetFinder dataset on Kaggle. RescuerID has 1,518 groups over 3,972 rows, so
+GroupKFold by RescuerID is required to avoid shelter-level leakage.
+Name/Description nulls need an explicit ingestion rule.

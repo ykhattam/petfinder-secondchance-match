@@ -1,0 +1,10 @@
+# Command
+webfetch(url="https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview", format="text", timeout=30)
+
+# Output (verbatim)
+PetFinder.my - AI Fur Good | Kaggle
+
+# Note
+Kaggle serves the overview client-side; the fetch returned only the <title>.
+Rubric/spec facts therefore rely on the operator page capture, with
+deadline/reward/teamCount cross-checked by the Kaggle CLI.

@@ -1,0 +1,15 @@
+{
+  "check": "B6 - latency / runtime ceiling",
+  "verdict": "UNKNOWN",
+  "date": "2026-12-16",
+  "adaptation": "There is no evaluator runtime ceiling. The adapted check is the live demo's operational SLO: it must work on fresh inputs and remain online through judging (~2027-04-30).",
+  "basis": [
+    "No automated evaluator exists, so no per-round or per-submission runtime limit is published.",
+    "The page requires a 'live working digital fundraising system ... that judges can test on fresh inputs' and says links must 'stay online through judging'.",
+    "No uptime, p95 latency, or cost cap is quantified in the published material.",
+    "Video screening means the demo must also be demonstrable on demand in <=3 minutes."
+  ],
+  "resolve_by": "After a GO, define an SLO ourselves (e.g. static hosting + client-side inference, p95 < 2 s, 99% uptime to 2027-04-30, hard spend cap) and record measurement evidence. Prefer static/edge hosting so the demo cannot go dark when local machines are off.",
+  "evidence": ["evidence/page_capture_2026-12-16.md"],
+  "commands": []
+}

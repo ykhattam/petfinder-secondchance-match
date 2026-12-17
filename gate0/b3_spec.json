@@ -1,0 +1,16 @@
+{
+  "check": "B3 - output specification",
+  "verdict": "PASS",
+  "date": "2026-12-16",
+  "basis": [
+    "Submission format: one Kaggle Writeup per team, <=1500 words, editable/resubmittable until the deadline; unsubmitted drafts are not judged.",
+    "Required attachments enumerated: Media Gallery (cover image, product screenshots, YouTube walkthrough <=3 min), public Kaggle Notebook under Project Files, live demo link + public GitHub repo if code lives outside the notebook, Project Writeup covering payer/money-flow, simulated payment hooks, validation, and cost per 1000 users vs funds raised.",
+    "Eligibility constraints are explicit: working system on fresh inputs, end-to-end public notebook with real DS/ML, purely digital fundraising, no live-site scraping.",
+    "Credentials handling is specified: judge-only credentials go in a separate PRIVATE notebook shared with Mongrel Jedi and Martyna Plomecka, linked (not attached) from the Writeup; no secrets in public artifacts."
+  ],
+  "caveats": [
+    "Exact media-gallery file type/size limits and the 'Team Merger Deadline' are referenced in the rules but not published on the Overview Timeline - minor unknown sub-items, not blockers."
+  ],
+  "evidence": ["evidence/page_capture_2026-12-16.md", "evidence/cli_2026-12-16.txt"],
+  "commands": []
+}

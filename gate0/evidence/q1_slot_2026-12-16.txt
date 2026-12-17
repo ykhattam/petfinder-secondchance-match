@@ -1,0 +1,29 @@
+# Commands
+sed -n '19,56p' /mnt/data/Desktop/khatto-linux/02_code/projects_dev/Q1_2027_TARGET_DECISION.md
+sed -n '22,38p' /mnt/data/Desktop/khatto-linux/02_code/projects_dev/INDEX.md
+kaggle competitions list -s generalist-gaming-agent
+
+# Output (verbatim excerpts)
+Q1_2027_TARGET_DECISION.md:21-22:
+"**The Jan 21 – Apr 18 slot now belongs to GGA (`garc-agent-harness` / Kaggle
+`generalist-gaming-agent`).** Rationale:"
+
+Q1_2027_TARGET_DECISION.md:25-30:
+"It is the only high-value target whose live window actually spans the freed slot
+(final 2027-03-01), so it fills the vacuum instead of leaving it unnamed."
+"Reward path is real: $50,000 prize, rules accepted, entry confirmed."
+"We already have demonstrated uplift on it: 0.004 → **0.359 best public**"
+
+INDEX.md:24-26:
+"`Q1_2027_TARGET_DECISION.md` (2026-12-03) names **GGA / garc-agent-harness** as the
+single owner of the Jan 21 – Apr 18 slot freed by the Synth STOP. CASMI (Dec 14) and
+NFL BDB (Jan 6) remain separate near-term deadlines."
+
+CLI:
+https://www.kaggle.com/competitions/generalist-gaming-agent  2027-03-01 23:59:00  Research  50,000 Usd  2880  True  308
+
+# Interpretation
+A new PetFinder entry would overlap the named Q1 slot. PetFinder closes
+2027-02-28; GGA closes 2027-03-01 — two major deliverables inside ~48 hours.
+GGA is entered and ranked (308), so it is a live commitment, not a placeholder.
+No document reassigns the Q1 slot to PetFinder.

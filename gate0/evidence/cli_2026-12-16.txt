@@ -1,0 +1,44 @@
+# Command
+date -u '+%Y-%m-%dT%H:%M:%SZ'
+kaggle competitions list -s petfinder
+kaggle competitions list -s generalist-gaming-agent
+kaggle competitions files petfinder-ai-fur-good --page-size 200 --format csv   (paginated)
+
+# Output (verbatim, 2026-12-16T23:40:12Z)
+2026-12-16T23:40:12Z
+
+ref                                                                deadline             category       reward  teamCount  userHasEntered  userRank
+-----------------------------------------------------------------  -------------------  ---------  ----------  ---------  --------------  --------
+https://www.kaggle.com/competitions/petfinder-ai-fur-good          2027-02-28 23:59:59  Research   50,000 Usd         32           False         0
+https://www.kaggle.com/competitions/petfinder-pawpularity-score    2022-01-14 23:59:00  Research   25,000 Usd       3537           False         0
+https://www.kaggle.com/competitions/petfinder-adoption-prediction  2019-04-10 01:09:00  Featured   25,000 Usd       2023           False         0
+
+ref                                                            deadline             category  reward  teamCount  userHasEntered  userRank
+-----------------------------------------------------------  -------------------  --------  --------  ---------  --------------  --------
+https://www.kaggle.com/competitions/generalist-gaming-agent  2027-03-01 23:59:00  Research  50,000 Usd       2880            True       308
+
+# File manifest (first 200-row page, verbatim excerpt)
+name,size,creationDate
+petfinder-adoption-prediction/BreedLabels.csv,6984,2026-12-07 15:59:43.208000
+petfinder-adoption-prediction/ColorLabels.csv,88,2026-12-07 15:59:43.203000
+petfinder-adoption-prediction/PetFinder-BreedLabels.csv,6984,2026-12-07 15:59:43.250000
+petfinder-adoption-prediction/PetFinder-ColorLabels.csv,88,2026-12-07 15:59:43.250000
+petfinder-adoption-prediction/PetFinder-StateLabels.csv,285,2026-12-07 15:59:43.250000
+petfinder-adoption-prediction/StateLabels.csv,285,2026-12-07 15:59:43.208000
+petfinder-adoption-prediction/breed_labels.csv,6984,2026-12-07 15:59:43.208000
+petfinder-adoption-prediction/color_labels.csv,88,2026-12-07 15:59:43.208000
+petfinder-adoption-prediction/state_labels.csv,285,2026-12-07 15:59:43.206000
+petfinder-adoption-prediction/test/sample_submission.csv,47684,2026-12-07 15:59:43.250000
+petfinder-adoption-prediction/test/test.csv,1647264,2026-12-07 15:59:43.265000
+petfinder-adoption-prediction/test_images/000aa306a-1.jpg,14434,2026-12-07 15:59:43.250000
+... (189 image rows on first page; manifest paginates beyond 30 pages of 200)
+
+# Interpretation (clearly separated from raw output)
+- CLI confirms the reward is real and active on the platform: 50,000 Usd.
+- CLI confirms deadline 2027-02-28 23:59:59 (UTC per Overview page).
+- userHasEntered=False: the operator has NOT accepted the rules. No data downloaded.
+- The manifest exposes metadata only. All files seen are from the historical
+  petfinder-adoption-prediction dataset (tabular label CSVs, test.csv,
+  sample_submission.csv, test_images/*.jpg). No donation/fundraising table
+  observed in the first 6,000 file rows. Paginated count pending.
+- GGA (named Q1 slot owner) is entered, has a real rank (308), deadline 2027-03-01.

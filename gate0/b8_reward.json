@@ -1,0 +1,18 @@
+{
+  "check": "B8 - reward reality (decisive)",
+  "verdict": "PASS",
+  "date": "2026-12-16",
+  "basis": [
+    "Kaggle CLI independently reports reward '50,000 Usd' for petfinder-ai-fur-good with deadline 2027-02-28 23:59:59 - the reward is live on the platform.",
+    "Official rules publish the split: Main $35,000 (1st $20k, 2nd $10k, 3rd $5k) + three Category Awards of $5,000 (Budget Deployment, Community Engagement, Premium Feature). Teams may win both a Main and a Category award.",
+    "No pause notice, no deregistration, no 'miners unrewarded' condition, and no reactivation requirement - this is NOT the Synth pattern that produced B8 FAIL.",
+    "The hard rule does not fire: there is no live leaderboard at all, and rewards are active."
+  ],
+  "caveats": [
+    "Winners announcement is 'anticipated 2027-04-30' and 'judging period subject to change based on the number of submissions received'.",
+    "Prize can be forfeited if acceptance documents are not returned within two weeks; taxes are the winner's responsibility.",
+    "Winning obliges MIT/Apache-2.0 code and CC BY 4.0 writeup; the writeup and attached notebooks become public after close."
+  ],
+  "evidence": ["evidence/cli_2026-12-16.txt", "evidence/page_capture_2026-12-16.md"],
+  "commands": ["kaggle competitions list -s petfinder"]
+}

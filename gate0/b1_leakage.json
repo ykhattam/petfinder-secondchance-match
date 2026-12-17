@@ -1,0 +1,20 @@
+{
+  "check": "B1 - leakage / point-in-time semantics",
+  "verdict": "PASS",
+  "date": "2026-12-16 (resolved)",
+  "adaptation": "Hackathon: adapted to (a) can we obtain and inspect labelled data and define the ML target, (b) are prohibited-data paths known and avoided.",
+  "basis": [
+    "Rules accepted (CLI userHasEntered=True); competition test data downloaded and inspected: 3,972 rows, 23 columns, no AdoptionSpeed labels (target only in sample_submission.csv).",
+    "Permitted external source found: public Kaggle dataset datuman/petfinder-adoption-tabular-only-tables train.csv (14,993 rows, same 24-column schema, AdoptionSpeed present, 5,595 RescuerIDs). Public and free, so it satisfies the external-data rule.",
+    "No PetID overlap between external train and competition test (0) - no direct leakage.",
+    "RescuerID overlap is also 0: the demo serves unseen shelters. Validation must therefore use StratifiedGroupKFold grouped on RescuerID, never a random split.",
+    "Fee range differs (train 0-3000, test 0-1500) and Name/Description have nulls - recorded for ingestion rules and error analysis.",
+    "Prohibited paths recorded: no scraping/querying the live PetFinder site, no hand-labelling validation/test records, no credentials in the Writeup or attached notebook."
+  ],
+  "caveats": [
+    "AdoptionSpeed is a proxy for rehoming urgency, not a donation label. Funds and sponsor/payment hooks are simulated; this must be stated in the Writeup.",
+    "The external dataset is a public historical dataset; its license/provenance must be cited in the notebook and Writeup."
+  ],
+  "evidence": ["evidence/cli_2026-12-16.txt", "evidence/tabular_profile_2026-12-16.txt", "evidence/data_sources_2026-12-16.txt"],
+  "commands": ["kaggle competitions download petfinder-ai-fur-good -f .../test/test.csv", "kaggle datasets download datuman/petfinder-adoption-tabular-only-tables -f train.csv", "python3 overlap/schema checks"]
+}

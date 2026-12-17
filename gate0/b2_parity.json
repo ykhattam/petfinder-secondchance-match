@@ -1,0 +1,14 @@
+{
+  "check": "B2 - evaluator parity",
+  "verdict": "UNKNOWN",
+  "date": "2026-12-16",
+  "adaptation": "No machine evaluator exists. Human judges score five categories. Parity is therefore impossible in the deterministic sense; the useful proxy is a local rubric self-audit that mirrors the published 0-4 anchors before submission.",
+  "basis": [
+    "Page states: 'There will be no leaderboards for Hackathon Competitions' and submissions are 'scored by PetFinder.my and Kaggle reviewers on a 100-point rubric'.",
+    "No leaderboard, no score file, no evaluator binary or script is provided - nothing to copy locally and reproduce.",
+    "Inter-judge variance on a subjective product demo is irreducible; a self-audit can catch missing evidence but cannot predict the judges' grades."
+  ],
+  "resolve_by": "Before submission, build a rubric_checklist.md mapping each 0-4 anchor to a concrete artifact (notebook CV result, live URL, cost table, video timestamp). Mark B2 PASS only for 'self-audit complete', never for 'predicted judge score'.",
+  "evidence": ["evidence/page_capture_2026-12-16.md"],
+  "commands": []
+}
