@@ -124,12 +124,14 @@ function scoreFresh(values) {
     toast('Browser model data is out of date — reload the page.');
     return NaN;
   }
-  // 19 numeric codes + 3 text features + label-free shelter-size default = 23 features.
+  // Must follow browser_model.json features exactly:
+  // 19 numeric codes, then name_missing, desc_len, desc_words, rescuer_count.
   const vec = [values.type, values.age, 307, 307, values.gender, 1, 1, 1,
     values.mat, values.fur, values.vacc, 3, values.ster, values.health,
-    1, values.fee, 41326, 0, values.photo, m.rescuer_count_default];
+    1, values.fee, 41326, 0, values.photo];
   const desc = values.desc || '';
-  vec.push(0, desc.length, desc.trim() ? desc.trim().split(/\s+/).length : 0);
+  vec.push(0, desc.length, desc.trim() ? desc.trim().split(/\s+/).length : 0,
+    m.rescuer_count_default);
   let z = m.intercept;
   for (let i = 0; i < vec.length; i++) z += ((vec[i] - m.mean[i]) / m.scale[i]) * m.coef[i];
   return sigmoid(z);

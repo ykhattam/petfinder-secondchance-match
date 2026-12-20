@@ -38,7 +38,7 @@ except ImportError:
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "lightgbm"], check=True)
 print("lightgbm ready")
 
-LOCAL_TRAIN = "/mnt/data/tmp/opencode/petfinder_external/tabular/train.csv"
+LOCAL_TRAIN = "/mnt/data/tmp/opencode/comp_probe/petfinder-adoption-prediction/train/train.csv"
 LOCAL_TEST = "/mnt/data/tmp/opencode/petfinder_data/petfinder-adoption-prediction/test/test.csv"
 
 if os.path.exists(LOCAL_TRAIN) and os.path.exists(LOCAL_TEST):
@@ -56,12 +56,19 @@ else:
                         "-f", "petfinder-adoption-prediction/test/test.csv",
                         "-p", "comp", "--unzip"], check=True)
         TEST = "comp/petfinder-adoption-prediction/test/test.csv"
-    os.makedirs("external", exist_ok=True)
-    if not os.path.exists("external/train.csv"):
-        subprocess.run(["kaggle", "datasets", "download",
-                        "datuman/petfinder-adoption-tabular-only-tables",
-                        "-f", "train.csv", "-p", "external", "--unzip"], check=True)
-    TRAIN = "external/train.csv"
+    # The competition bundle itself contains train/train.csv (byte-identical to the
+    # public historical dataset used earlier). Prefer the official starter data.
+    official = glob.glob("/kaggle/input/**/petfinder-adoption-prediction/train/train.csv", recursive=True)
+    os.makedirs("comp", exist_ok=True)
+    if official:
+        TRAIN = official[0]
+    else:
+        target = "comp/petfinder-adoption-prediction/train/train.csv"
+        if not os.path.exists(target):
+            subprocess.run(["kaggle", "competitions", "download", "petfinder-ai-fur-good",
+                            "-f", "petfinder-adoption-prediction/train/train.csv",
+                            "-p", "comp", "--unzip"], check=True)
+        TRAIN = target
 
 print("TRAIN:", TRAIN, "TEST:", TEST)
 assert Path(TRAIN).exists() and Path(TEST).exists()

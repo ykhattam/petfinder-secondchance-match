@@ -27,10 +27,14 @@ PetFinder.my adoption data (`test/test.csv`, with `test_images/` and `test_metad
 `AdoptionSpeed` exists only in the sample submission, so we use this file as the
 **fresh-input catalogue** the demo serves.
 
-Supervised training uses a **public** Kaggle dataset,
-`datuman/petfinder-adoption-tabular-only-tables/train.csv`: 14,993 pets, the same 24-column
-schema plus `AdoptionSpeed`. It is free and equally available to all entrants and is
-historical PetFinder data, which the rules permit. No `PetID` overlaps the catalogue.
+Supervised training uses the **official starter** `petfinder-adoption-prediction/train/train.csv`
+(14,993 pets, 24 columns including `AdoptionSpeed`), which the competition bundle provides.
+We verified it is byte-identical (SHA-256 `589f0edc…`) to the public historical dataset
+`datuman/petfinder-adoption-tabular-only-tables`, so the earlier public-data results are
+reproducible either way; the notebook prefers the official starter file and falls back to
+the public copy. No `PetID` overlaps the served catalogue. The bundle also contains
+sentiment/metadata sidecars and Pawpularity tables, which we examined but did not use;
+they would add image-model complexity and cost without a measured gain here.
 
 The target is **long-stay risk: `AdoptionSpeed == 4`**, meaning the pet was not adopted
 within 90 days. This is exactly the decision the product needs — promote and fund the
