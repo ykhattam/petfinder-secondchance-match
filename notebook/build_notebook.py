@@ -89,7 +89,10 @@ print("OOF AUC (HistGradientBoosting alone):", round(m["hist_gradient_boosting_o
 print("OOF AUC (LightGBM alone):", round(m["lightgbm_oof"]["auc"], 4))
 print("OOF AUC (heuristic):", round(m["baselines"]["heuristic"]["auc"], 4))
 print("OOF AUC (browser logistic):", round(m["baselines"]["browser_logistic_oof"]["auc"], 4))
-print("ECE:", round(m["hist_gradient_boosting_oof"]["ece"], 4))
+print("ECE:", round(m["blend_oof"]["ece"], 4))
+print("PR-AUC (blend):", round(m["blend_oof"]["pr_auc"], 4))
+print("Honesty gap - random-fold AUC:", round(m["random_fold_blend_oof"]["auc"], 4),
+      "vs grouped:", round(m["blend_oof"]["auc"], 4))
 print("Seeds / hashes:", m["provenance"])
 
 slices = m["slices"]
@@ -116,6 +119,9 @@ conclusion = """## Results and honest limitations
   first validated run; prior PetFinder winners reported gains from shelter aggregates.
   OOF breed target encoding and rank-averaged ensembles were tested and did not help,
   so they were deliberately not shipped.
+- We also report the deliberately leaky random-fold AUC next to the grouped figure;
+  the gap is the price of honesty when shelters are disjoint. PR-AUC is included
+  because the long-stay class is only ~28% of listings.
 - Weakest slices: pets aged 4–12 months and the small zero-photo slice (elevated
   calibration error). These are reported, not hidden.
 - Train and test shelters are disjoint (zero RescuerID overlap), so grouped CV

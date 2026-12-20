@@ -21,8 +21,8 @@ import sklearn
 from scipy.special import expit
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
-from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.metrics import average_precision_score, brier_score_loss, log_loss, roc_auc_score
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import StandardScaler
@@ -99,6 +99,7 @@ def ece(y, p, bins=10):
 def metrics(y, p):
     return {
         "auc": float(roc_auc_score(y, p)),
+        "pr_auc": float(average_precision_score(y, p)),
         "logloss": float(log_loss(y, p, labels=[0, 1])),
         "brier": float(brier_score_loss(y, p)),
         "ece": ece(y, p),
@@ -181,8 +182,30 @@ def main():
         print(f"fold {fold}: blend_auc={fold_rows[-1]['blend']['auc']:.4f} "
               f"browser_lr_auc={fold_rows[-1]['browser_lr']['auc']:.4f}")
 
+    # Deliberately leaky comparison: a random StratifiedKFold shares shelters across
+    # folds. Reporting it alongside the grouped figure makes the honesty gap explicit.
+    oof_random = np.zeros(len(y))
+    for fit_idx, val_idx in StratifiedKFold(5, shuffle=True, random_state=SEED).split(tr, y):
+        Xtr, Xval = make_features(tr.iloc[fit_idx], tr.iloc[val_idx], counts)
+        h_r = HistGradientBoostingClassifier(
+            max_iter=180, learning_rate=0.07, max_leaf_nodes=31,
+            l2_regularization=1.0, random_state=SEED,
+        ).fit(Xtr, y[fit_idx])
+        l_r = lgb.LGBMClassifier(
+            n_estimators=600, learning_rate=0.05, num_leaves=15, min_child_samples=25,
+            subsample=0.8, colsample_bytree=0.8, reg_lambda=1.0,
+            random_state=SEED, verbose=-1, n_jobs=4,
+        ).fit(Xtr, y[fit_idx])
+        oof_random[val_idx] = (h_r.predict_proba(Xval)[:, 1] + l_r.predict_proba(Xval)[:, 1]) / 2
+
     h = heuristic_score(tr)
     result = {
+        "cv_honesty_note": (
+            "StratifiedGroupKFold by RescuerID is the primary estimate (train/test shelters "
+            "are disjoint). Random StratifiedKFold shares shelters across folds and is "
+            "optimistic; it is reported only to show the size of the leakage gap."
+        ),
+        "random_fold_blend_oof": metrics(y, oof_random),
         "seed": SEED,
         "target": "long-stay risk = AdoptionSpeed == 4 (not adopted within 90 days)",
         "cv": "StratifiedGroupKFold(5) grouped on RescuerID; train/test shelters are disjoint",
@@ -284,7 +307,8 @@ def main():
     disp = disp.merge(scores[["PetID", "urgency_prob", "tier"]], on="PetID")
     disp.to_json(out / "pets.json", orient="records")
     print(json.dumps({k: result[k] for k in ["prevalence", "baselines", "hist_gradient_boosting_oof",
-                                             "lightgbm_oof", "blend_oof", "auc_cluster_bootstrap_95ci"]}, indent=2))
+                                             "lightgbm_oof", "blend_oof", "random_fold_blend_oof",
+                                             "auc_cluster_bootstrap_95ci"]}, indent=2))
     print("wrote", out / "metrics.json", out / "urgency_scores.csv", out / "demo_scores.json")
 
 

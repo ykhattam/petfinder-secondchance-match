@@ -147,6 +147,28 @@ image-model machinery and a measured gain, neither of which is established here.
 rescuer_count]`. The vector now follows the exported `features` list exactly; a Node
 check confirms `order_match=true` and identical scores. Media re-recorded after the fix.
 
+## Competitor kernel audit (direct CLI, 2026-12-20, partial)
+
+Pulled the top public notebooks from `kaggle kernels list --competition petfinder-ai-fur-good
+--sort-by voteCount` into `/mnt/data/tmp/opencode/comp_audit` and read their code:
+
+- Top kernels: `mpwolke/resistthispawpularity...` (20 votes), `adrianmcmahon/...starter-eda`
+  (15), `avikdas567/multimodal...` (12); our notebook has 2 votes.
+- Adrian McMahon's follow-up uses a Pawpularity-trained Ridge "photo attention" score as
+  one extra feature: grouped AUC ~0.760 -> ~0.773, reportedly the only addition larger
+  than seed-to-seed noise; sentiment and 32 Vision labels added less than the noise band.
+  We did not adopt it: it needs image embeddings/Pawpularity images (heavy download, no
+  free GPU path) and would weaken the cost story for a gain of ~0.012.
+- `azrialkukuhprasetyo/proof-before-payout` reports the honest pattern we adopted:
+  grouped AUC 0.7586, leaky random-fold 0.7820 (they quote the lower number), and PR-AUC
+  alongside AUC/Brier. They found rescuer-count features HURT when counts are unknown for
+  unseen shelters; our transductive count is known for the whole catalogue, so the
+  grouped CV remains the correct estimate, but this is a documented risk.
+- Common judge-facing practice: report the random-vs-grouped gap and PR-AUC.
+
+**Decision (v8):** add PR-AUC and a deliberately leaky random-fold comparison to the
+notebook and Writeup. Public v8 reports grouped 0.761, random 0.818, PR-AUC 0.545.
+
 Note: two deep research subagents hit the OpenCode Go 5-hour usage cap on 2026-12-20, so
-the full competitor-kernel line-by-line audit and the discussion/judge thread sweep were
-NOT completed. Findings above come from direct, verified probes only.
+the full discussion/judge thread sweep was NOT completed. Findings above come from direct,
+verified CLI/code probes only.

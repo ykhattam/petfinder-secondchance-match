@@ -127,7 +127,7 @@ Public artifacts now live (2026-12-16):
 - Demo: https://ykhattam.github.io/petfinder-secondchance-match/ (Pages from `gh-pages`
   branch root; `/`, `app.js`, both JSON data files and an image returned HTTP 200).
 - Notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv
-  (pushed via `kaggle kernels push`; version 7 status **COMPLETE** (official starter `train.csv`; metrics identical to v6), end-to-end run
+  (pushed via `kaggle kernels push`; version 8 status **COMPLETE** (official starter data, PR-AUC + leaky-fold honesty check; core metrics unchanged), end-to-end run
   reproduced OOF AUC 0.7609 / 0.6823 / 0.6304 and ECE 0.0215).
 
 Still outstanding before submission: confirm the Kaggle notebook run completes

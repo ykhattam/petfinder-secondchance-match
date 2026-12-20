@@ -72,7 +72,11 @@ report out-of-fold results:
 The shipped scores are a **probability average** of the two boosting models: rank
 averaging was tested and rejected because it destroys calibration. A **cluster bootstrap
 over shelters** gives a 95% interval for OOF AUC — an interval, not a single headline
-number: approximately **[0.738, 0.784]**. Slice analysis
+number: approximately **[0.738, 0.784]**. As an honesty check we also report the
+deliberately leaky random-fold AUC: because it shares shelters across folds it scores
+substantially higher (0.818) — we quote the grouped number, which is what an unseen
+shelter actually experiences. PR-AUC for the blend is 0.545 against a 28% base rate.
+Slice analysis
 is reported, not hidden: dogs 0.756, cats 0.768, pets aged 0–3 months 0.748, 4–12 months
 0.710 (weakest large slice), 13+ 0.726, zero-photo pets 0.689 (ECE 0.077, n=341), 3+
 photos 0.768. Fee ranges differ (train 0–3000, served 0–1500) — a documented shift.

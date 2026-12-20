@@ -16,7 +16,11 @@ and served shelters are disjoint (zero overlap).
 | **Probability blend (shipped)** | **0.761** | **0.506** | **0.167** | **0.021** |
 
 Cluster-bootstrap (500 shelter resamples) 95% CI for the blend's OOF AUC:
-**[0.738, 0.784]**.
+**[0.738, 0.784]**. PR-AUC of the blend is **0.545** against a 28.0% base rate.
+
+Honesty check: a deliberately leaky random 5-fold CV (which shares shelters across
+folds) scores **0.818** AUC versus **0.761** for the shelter-grouped folds. The quoted
+number is the grouped one — it is what a new shelter actually experiences.
 
 ## Slices (blend)
 
