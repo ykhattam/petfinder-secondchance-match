@@ -127,3 +127,26 @@ priors for our binary AUC, not guarantees.
 **Decision (ADR-008):** ship the probability blend. Keep shelter count raw; no socioeconomic
 join; no isotonic; full-precision cached scores. Executed public Kaggle v6 reports
 blend AUC 0.7609 (HistGB 0.7579, LightGBM 0.7578), CI [0.738, 0.784], ECE 0.0215.
+
+## Bundle probe — 2026-12-20 (decisive correction)
+
+The competition bundle itself contains `petfinder-adoption-prediction/train/train.csv`,
+`train_sentiment/`, `test_sentiment/`, `test_metadata/`, and `petfinder-pawpularity-score/`
+train/test CSVs (verified by direct Kaggle CLI file probes). The official `train.csv` is
+byte-identical (SHA-256 `589f0edc…`) to the public historical dataset used earlier.
+
+**Decision:** notebook v7 prefers the official starter `train.csv` (cleaner provenance) with
+the public copy as fallback; v7 metrics are bit-identical to v6. We examined the sentiment
+and metadata JSON sidecars and the Pawpularity tables but did not add them: they would need
+image-model machinery and a measured gain, neither of which is established here.
+
+## Bug fixed — 2026-12-20
+
+`app/app.js` built the fresh-input vector with `rescuer_count_default` at index 19, but
+`browser_model.json` expects `[numeric(19), name_missing, desc_len, desc_words,
+rescuer_count]`. The vector now follows the exported `features` list exactly; a Node
+check confirms `order_match=true` and identical scores. Media re-recorded after the fix.
+
+Note: two deep research subagents hit the OpenCode Go 5-hour usage cap on 2026-12-20, so
+the full competitor-kernel line-by-line audit and the discussion/judge thread sweep were
+NOT completed. Findings above come from direct, verified probes only.
