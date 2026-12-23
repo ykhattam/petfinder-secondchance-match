@@ -238,3 +238,25 @@ before technical checks, so the first 15 seconds of the video carry outsized wei
    Node check confirmed deltas (-3.5 pp photos, -0.3 pp description, -2.7 pp fee waiver,
    +20.6 pp vacc/ster label change) and `node --check app.js` passed.
 3. **Writeup:** 1,471 words; added what-if evidence and Malaysian payment-rail realism.
+
+## Final impact upgrades (2026-12-23)
+
+1. **Quantified synthetic-bot stress test** (`notebook/stress_test.py` →
+   `outputs/stress_test.json`): replicates `app.js::pledge` gate order and constants.
+   1,000 honest visitors (~2% conversion = 23 pledges) + 1,500 synthetic bot attempts:
+   - No bots: 23/23 honest pledges paid, RM46 funds + RM23 match, RM31 pool left.
+   - Single-device burst (100 attempts): 98 blocked by daily cap, RM6 leaked.
+   - 300 distributed Sybil devices arriving early: 33 pool slots taken (RM99 leaked) and
+     **all 23 honest pledges starved** by `pool_exhausted`.
+   **Honest finding:** client-side caps alone cannot stop Sybil pool griefing. Production
+   needs server-side identity, per-IP/account quotas, pool reservation and
+   proof-before-payout. Reported openly in the Writeup rather than claiming bot immunity.
+2. **Model-derived care-budget ask:** `careAsk(p, type)` in `app.js` converts calibrated
+   long-stay probability into an illustrative RM care budget: expected days =
+   `(1-p) × 46.4 + p × 150` (46.4 = empirical mean days conditional on `AdoptionSpeed < 4`
+   using bucket midpoints 3.5/18.5/45/80 over 14,993 labelled rows; 150-day cap above 100
+   days is an explicit assumption), × RM12/day dog or RM8/day cat, rounded to RM5. Shown
+   on every catalogue card, in the fresh coach result, and explained in the demo cost panel
+   and Writeup as assumptions, not measured shelter invoices.
+3. Media re-recorded (5 screenshots + 101.5 s video) after these UI changes.
+   Writeup at **1,493 words** (≤1,500), with the YouTube URL still the only placeholder.
