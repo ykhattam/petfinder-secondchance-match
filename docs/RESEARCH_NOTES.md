@@ -209,3 +209,32 @@ Competitor launches surfaced in discussions (useful for judging context):
 `Free Competition Baseline` (3D renders, $0.009 for 20 animals), `Pet House Puzzle Gemini`
 (browser add-on + YouTube walkthrough). Our differentiators remain the shelter-grouped
 honesty gap, calibrated scores, and the RM 0–2 per 1,000 users static-cost story.
+
+## Paradigm sweep across all 17 pulled public notebooks (2026-12-23)
+
+Full extracted text: `/mnt/data/tmp/opencode/comp_audit/text/`. Rubric weights from
+official `Evaluation` page: DS&ML 30%, Impact/Viability 30%, UX 20%, Cost 10%, Writeup/Video 10%.
+**Crucial funnel detail:** reviewers shortlist the Top 100 from the demo video *alone*
+before technical checks, so the first 15 seconds of the video carry outsized weight.
+
+| Paradigm | Seen in | Decision for our entry |
+| :--- | :--- | :--- |
+| Shelter-grouped CV + PR-AUC + leaky-fold gap | `proof-before-payout`, `adrianmcmahon/...starter-eda` | **Adopted (v8).** 0.761 grouped vs 0.818 random-fold, PR-AUC 0.545. |
+| Counterfactual "what if" / uplift | `pawpledge`, `rescuepulse-edge-v3`, `kawanfur`, `padrinho-rapido` | **Adopted (2026-12-23).** Coach now shows model-derived deltas per fix; uncovered that changing vacc/ster labels *raises* risk (+20.6 pp), so we report that instead of giving false advice. |
+| Time-to-event / expected care-cost ask (RM/day x expected days) | `how-much-will-this-pet-cost`, `homesooner`, `rescuepulse-edge-v3` | **Deferred.** Needs an ordinal/survival re-validation and transparent RM/day assumptions; binary risk is currently well-calibrated (ECE 0.021). Top future upgrade for Impact (30%). |
+| Vision / Pawpularity photo-attention score (Ridge/ONNX) | `adrianmcmahon/...what-photos-add`, `furfund`, `shelterpulse`, `homesooner` | **Deferred.** ~+0.012 AUC at heavy download/inference cost; weakens Cost (10%) and Budget Deployment. |
+| ML anti-abuse telemetry (Isolation Forest, Mahalanobis, synthetic bot regimes, split-conformal coverage) | `shelterpulse`, `kawanfur`, `verifur-kindness`, `petfinder-ai-fur-good-pawpledge` | **Partial (caps/dedupe/rate limit).** Biggest remaining Impact & Viability gap; a quantified synthetic-bot stress test is the cheapest next step. |
+| Budget-constrained allocation / 0-1 knapsack of bills | `pawbridge`, `rescuepulse-edge-v3` | **Deferred.** Our declared RM100/day pool with per-device caps already implements constrained allocation. |
+| Malaysian payment rails + fee-aware margin (DuitNow QR, FPX ~RM1/txn, toyyibPay, clinic escrow, staged proof-before-payout) | `homesooner`, `rescuepulse-edge-v3`, `proof-before-payout`, `kawanfur` | **Adopted conceptually (2026-12-23).** Writeup now notes an ~RM1 FPX fee would swallow a RM2 pledge, so real deployment needs DuitNow QR/e-wallet rails or settlement aggregation. |
+| Monte Carlo margin audit / 2-option API vs self-host break-even | `kawanfur`, `shelterpulse` | **Deferred.** No measured conversion or paid API path exists, so simulated Monte Carlo precision would be fabricated; our sensitivity table states assumptions openly. |
+| Trilingual UX (EN/BM/ZH) | `rescuepulse-edge-v3`, `kawanfur` | **Deferred.** Scope and copy-review risk; no measured conversion gain. |
+
+### Concrete upgrades shipped 2026-12-23
+1. **Video funnel fix:** corrected stale narration/captions (old 0.688 / 0.735–0.781 ->
+   current 0.761 / 0.738–0.784), led the first 16.5 s with "3,972 rescue pets scored for
+   rehoming urgency", and re-recorded all 5 screenshots + 98 s video.
+2. **Model-driven what-if coach:** `app.js` computes counterfactual risk deltas from
+   `browser_model.json` for each suggested fix and labels them associational, not causal.
+   Node check confirmed deltas (-3.5 pp photos, -0.3 pp description, -2.7 pp fee waiver,
+   +20.6 pp vacc/ster label change) and `node --check app.js` passed.
+3. **Writeup:** 1,471 words; added what-if evidence and Malaysian payment-rail realism.
