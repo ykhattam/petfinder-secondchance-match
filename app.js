@@ -136,15 +136,43 @@ function scoreFresh(values) {
   for (let i = 0; i < vec.length; i++) z += ((vec[i] - m.mean[i]) / m.scale[i]) * m.coef[i];
   return sigmoid(z);
 }
-function coach(values) {
+// Model-driven "what if" coach. Deltas come from the same exported logistic model
+// used for the score; they are associational, NOT causal estimates.
+function coach(values, p) {
   const desc = values.desc.trim();
+  const longer = desc.length >= 85 ? desc :
+    (desc + ' Playful, gentle and ready for a loving home with patience and care.').slice(0, 95);
   const checks = [
-    { ok: values.photo >= 3, text: 'Add at least 3 clear photos — photo quality is associated with faster adoption.' },
-    { ok: desc.length >= 80, text: 'Write 80+ characters covering temperament, routine and why this pet needs a home.' },
-    { ok: values.vacc !== 3 && values.ster !== 3, text: 'Set vaccination and sterilisation to Yes/No instead of “Not sure”.' },
+    {
+      ok: values.photo >= 3,
+      text: 'Add at least 3 clear photos',
+      cf: { ...values, photo: Math.max(values.photo, 3) }, honest: true,
+    },
+    {
+      ok: desc.length >= 80,
+      text: 'Write 80+ characters covering temperament, routine and why this pet needs a home',
+      cf: { ...values, desc: longer }, honest: true,
+    },
+    values.fee > 0 ? {
+      ok: false,
+      text: `Consider waiving the RM ${values.fee} adoption fee`,
+      cf: { ...values, fee: 0 }, honest: true,
+    } : {
+      ok: values.vacc !== 3 && values.ster !== 3,
+      text: 'Confirm vaccination and sterilisation status accurately (listing accuracy, not a score tactic)',
+      cf: { ...values, vacc: 1, ster: 1 }, honest: false,
+    },
   ];
   const pct = Math.round(checks.filter((c) => c.ok).length / checks.length * 100);
-  return { pct, fixes: checks.filter((c) => !c.ok).map((c) => c.text) };
+  const fixes = checks.filter((c) => !c.ok).map((c) => {
+    const d = (scoreFresh(c.cf) - p) * 100;
+    const sign = d >= 0 ? '+' : '−';
+    const pp = `${sign}${Math.abs(d).toFixed(1)} pp`;
+    const note = c.honest ? `model what-if: ${pp}` :
+      `model what-if: ${pp} — changing labels alone is not rewarded`;
+    return `${c.text} (${note})`;
+  });
+  return { pct, fixes };
 }
 
 function init() {
@@ -175,14 +203,14 @@ function init() {
     }
     const tier = p >= 0.65 ? 'high' : p >= 0.40 ? 'medium' : 'low';
     const match = p >= 0.65 ? 3 : p >= 0.40 ? 2 : 1;
-    const c = coach(values);
+    const c = coach(values, p);
     if (c.pct === 100) { state.coach++; save(); }
     const r = $('freshResult'); r.hidden = false;
     r.innerHTML = `<strong>Estimated long-stay risk: ${(p * 100).toFixed(0)}%</strong>
       <span class="pill ${tier}">${tier}</span>
       <p>Suggested simulated sponsor match: <strong>RM ${match}</strong> for a verified share.
          This score comes from the notebook's browser-deployable logistic model running locally.</p>
-      <p><strong>Profile completeness: ${c.pct}%</strong></p>
+      <p><strong>Profile completeness: ${c.pct}%</strong> · what-if deltas are associational, not causal.</p>
       <div class="meter"><div style="width:${c.pct}%"></div></div>
       <ol>${c.fixes.length ? c.fixes.map((f) => `<li>${f}</li>`).join('') :
         '<li>All three coach checks pass — this profile is ready to share.</li>'}</ol>
