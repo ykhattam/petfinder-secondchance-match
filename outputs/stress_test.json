@@ -1,0 +1,77 @@
+{
+  "scenario": "1,000 honest visitors at ~2% pledge conversion, plus 1,500 synthetic bot attempts arriving early in the same UTC day (worst-case pool griefing).",
+  "constants": {
+    "daily_cap": 2,
+    "pool_per_day": 100,
+    "pledge_rm": 2,
+    "match_rm": 1,
+    "rate_max_per_min": 3
+  },
+  "honest_sessions": 23,
+  "honest_users": 1000,
+  "clean_baseline": {
+    "honest_paid_pledges": 23,
+    "honest_blocked": 0,
+    "simulated_funds_rm": 46,
+    "pool_remaining_rm": 31
+  },
+  "under_attack": {
+    "honest_paid_pledges": 0,
+    "honest_blocked": 23,
+    "bot_attempts": 1500,
+    "bot_blocked": 1467,
+    "bot_paid_pledges": 33,
+    "bot_leaked_rm": 99,
+    "simulated_funds_rm": 66,
+    "pool_remaining_rm": 1,
+    "block_reasons": {
+      "bot:pool_exhausted": 1467,
+      "honest:pool_exhausted": 23
+    },
+    "honest_blocks_by_reason": {
+      "pool_exhausted": 23
+    },
+    "bot_blocks_by_reason": {
+      "pool_exhausted": 1467
+    }
+  },
+  "per_regime": {
+    "click_burst": {
+      "attempts": 100,
+      "blocked": 98,
+      "paid": 2,
+      "leaked_rm": 6,
+      "block_reasons": {
+        "daily_cap": 98
+      }
+    },
+    "pet_farm": {
+      "attempts": 1000,
+      "blocked": 967,
+      "paid": 33,
+      "leaked_rm": 99,
+      "block_reasons": {
+        "pool_exhausted": 967
+      }
+    },
+    "device_rotation": {
+      "attempts": 200,
+      "blocked": 167,
+      "paid": 33,
+      "leaked_rm": 99,
+      "block_reasons": {
+        "pool_exhausted": 167
+      }
+    },
+    "low_and_slow": {
+      "attempts": 200,
+      "blocked": 167,
+      "paid": 33,
+      "leaked_rm": 99,
+      "block_reasons": {
+        "pool_exhausted": 167
+      }
+    }
+  },
+  "note": "Synthetic stress test of the exact client-side safeguards in app/app.js. Caps stop single-device bursts (98/100 blocked) but distributed Sybil devices drain the declared RM100 daily pool before honest donors arrive. Production therefore needs server-side identity, per-IP/account quotas, pool reservation and proof-before-payout checks before disbursement; we do not claim the browser-only demo solves Sybil abuse."
+}

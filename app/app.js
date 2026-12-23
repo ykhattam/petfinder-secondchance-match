@@ -11,6 +11,15 @@ const state = {
 const $ = (id) => document.getElementById(id);
 const money = (n) => 'RM ' + n.toFixed(0);
 const sigmoid = (z) => 1 / (1 + Math.exp(-z));
+// Transparent care-budget estimate from calibrated long-stay risk.
+// Training bucket midpoints (0..3 days: 3.5/18.5/45/80) give 46.4 expected days
+// conditional on adoption within 100 days; >100 days is capped at 150 (assumption).
+// Illustrative daily Malaysian care costs: RM 12 dog / RM 8 cat. Not measured invoices.
+const CARE = { short_days: 46.4, long_days: 150, dog_day: 12, cat_day: 8 };
+function careAsk(p, type) {
+  const days = (1 - p) * CARE.short_days + p * CARE.long_days;
+  return Math.round(days * (type === 1 || type === 'Dog' ? CARE.dog_day : CARE.cat_day) / 5) * 5;
+}
 
 function toast(msg) {
   document.querySelectorAll('.toast').forEach((t) => t.remove());
@@ -90,7 +99,8 @@ function card(pet) {
     <div class="thumb">${image}</div>
     <div class="card-body">
       <h3>${pet.Type} · ${pet.Age} months</h3>
-      <p>PetID <code>${pet.PetID}</code> · ${pet.PhotoAmt} photos</p>
+      <p>PetID <code>${pet.PetID}</code> · ${pet.PhotoAmt} photos ·
+         <span title="Illustrative care budget: expected days (46.4 short / 150 capped long) x RM12/day dog or RM8/day cat. Assumptions, not measured costs.">est. care ≈ ${money(careAsk(pet.urgency_prob, pet.Type))}</span></p>
       <p class="muted">${desc.slice(0, 90)}${desc.length > 90 ? '…' : ''}</p>
       <span class="pill ${pet.tier}">${pet.tier} urgency</span>
       <span class="prob">${(pet.urgency_prob * 100).toFixed(0)}%</span>
@@ -209,7 +219,9 @@ function init() {
     r.innerHTML = `<strong>Estimated long-stay risk: ${(p * 100).toFixed(0)}%</strong>
       <span class="pill ${tier}">${tier}</span>
       <p>Suggested simulated sponsor match: <strong>RM ${match}</strong> for a verified share.
-         This score comes from the notebook's browser-deployable logistic model running locally.</p>
+         Illustrative care budget <strong>${money(careAsk(p, values.type))}</strong> from expected days
+          in care × RM${values.type === 1 ? CARE.dog_day : CARE.cat_day}/day (assumptions, not
+          invoices). Score from the notebook's browser model.</p>
       <p><strong>Profile completeness: ${c.pct}%</strong> · what-if deltas are associational, not causal.</p>
       <div class="meter"><div style="width:${c.pct}%"></div></div>
       <ol>${c.fixes.length ? c.fixes.map((f) => `<li>${f}</li>`).join('') :

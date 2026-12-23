@@ -1,6 +1,6 @@
 # SecondChance Match — funding the pets who would wait the longest
 
-**Draft** (YouTube URL pending). No credentials in this Writeup or notebook.
+**Draft** (YouTube URL pending).
 
 ## The problem
 
@@ -9,9 +9,8 @@ PetFinder.my, shelters and individual rescuers need a lighter way to turn an eve
 pet-lover moment into steady funding. **SecondChance Match** gives the visitor something
 first: an estimate of whether a rescue pet would otherwise wait 90+ days for a home,
 three concrete suggestions to improve that pet's listing, and a one-tap simulated
-micro-pledge that a simulated sponsor matches inside a declared daily pool. The model
-decides which pets get featured and what match tier is offered — it is the engine of the
-product, not a badge on it.
+micro-pledge that a simulated sponsor matches inside a declared daily pool. The model decides which pets
+get featured and their match tier — the engine of the product, not a badge.
 
 Static website: https://ykhattam.github.io/petfinder-secondchance-match/ .
 Code: https://github.com/ykhattam/petfinder-secondchance-match .
@@ -47,10 +46,9 @@ gender, maturity, coat, vaccination, sterilisation, health, state, quantity), te
 features from each description (length, word count and TF-IDF->truncated-SVD components
 fitted **inside each training fold only**), missing-name/description indicators, and a
 label-free, transductive **shelter-size count** computed from all `RescuerID` values without
-using any target. We tested and rejected three alternatives: out-of-fold breed target
-encoding (no gain), a rank-averaged GBDT/ExtraTrees ensemble (worse AUC and ECE), and a
-public sentiment lexicon (slightly worse), typed-token TF-IDF (worse), and quantile-binning
-the shelter count (no AUC gain). Rejections with numbers are in the notebook.
+using any target. We tested and rejected five alternatives: breed target encoding, rank averaging, a
+sentiment lexicon, typed-token TF-IDF and shelter-count quantile bins (no gain or worse
+AUC/ECE); numbers are in the notebook.
 
 ## Validation
 
@@ -79,17 +77,23 @@ Slice analysis
 is reported, not hidden: dogs 0.756, cats 0.768, pets aged 0–3 months 0.748, 4–12 months
 0.710 (weakest large slice), 13+ 0.726, zero-photo pets 0.689 (ECE 0.077, n=341), 3+
 photos 0.768. Fee ranges differ (train 0–3000, served 0–1500) — a documented shift.
-Seeds, input hashes, package versions and every metric are in the notebook.
+Seeds, hashes and versions are in the notebook.
 
 ## Product and user experience
 
 The homepage shows all 3,972 scored pets, filterable by urgency and searchable by `PetID`.
-Each card shows the calibrated long-stay risk; a "Pledge RM2" action starts a simulated
+Each card shows the calibrated long-stay risk and an illustrative care budget (expected days
+× RM12/day dog or RM8/day cat), making the score a concrete funding ask. A "Pledge RM2" action starts a simulated
 **pledged -> verified -> paid** state machine. A simulated sponsor adds RM1 per verified
 action, but only from a **declared RM100 daily pool** with a **two-pledge per-device daily
 cap**, one pledge per pet per device and a three-per-minute velocity limit. Real corporate
 matching is verified before disbursement and paid in batches; the demo mirrors that shape
 without moving money. Sponsor brands are invented and no real logos are used.
+A synthetic stress test (`notebook/stress_test.py`) replays 1,000 honest visitors (~2%
+conversion) plus 1,500 bot attempts. Caps block 98/100 single-device bursts, but 300
+distributed Sybil devices drain the RM100 pool first, starving all 23 honest pledges. We
+report this failure openly: production needs server-side identity, per-IP quotas and
+proof-before-payout.
 
 A **free listing coach** accepts a fresh, typed profile (no photo upload, no API call).
 It runs the notebook's exact exported logistic coefficients in the browser and shows each
@@ -127,10 +131,9 @@ chain in the required path. Estimated monthly hosting plus inference **per 1,000
 users is RM 0–2.00** (about US$0–0.50): static requests and browser compute are RM 0,
 a tiny KV tier is RM 0–0.50, and an optional domain RM 0–1.50, consistent with
 [Cloudflare Pages](https://pages.cloudflare.com/) and
-[Workers](https://developers.cloudflare.com/workers/platform/pricing/) free tiers. Any
-gated judge-only endpoint has a hard spend cap.
+[Workers](https://developers.cloudflare.com/workers/platform/pricing/) free tiers.
 
-Because funds are simulated we show a sensitivity table rather than one headline number:
+Funds are simulated, so we show a sensitivity table:
 at 0.5%/1%/5% conversion of 1,000 users with RM1–2 pledges, simulated funds are roughly
 RM5 / RM20 / RM100, giving cost-to-funds ratios of about 0.40 / 0.10 / 0.02. We do not
 claim measured conversion or real donations.
