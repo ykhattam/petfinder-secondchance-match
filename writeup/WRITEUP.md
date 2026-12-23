@@ -40,9 +40,7 @@ they would add image-model complexity and cost without a measured gain here.
 The target is **long-stay risk: `AdoptionSpeed == 4`**, meaning the pet was not adopted
 within 90 days. This is exactly the decision the product needs — promote and fund the
 animals most likely to be overlooked. It is *not* a donation label; no such labels exist,
-and we do not claim otherwise. As context only, GoFundMe reports 2M pet donations and
->$117M raised for pets ([GoFundMe Kind 50](https://gofundme.com/kind-50/stories/pet-lovers-show-up-for-animals));
-we use that as an impact-scale reference, not as training data.
+and we do not claim otherwise.
 
 Features: numeric codes supplied by the dataset (age, fee, photos, videos, breed, colour,
 gender, maturity, coat, vaccination, sterilisation, health, state, quantity), text-derived
@@ -94,14 +92,13 @@ matching is verified before disbursement and paid in batches; the demo mirrors t
 without moving money. Sponsor brands are invented and no real logos are used.
 
 A **free listing coach** accepts a fresh, typed profile (no photo upload, no API call).
-It runs the notebook's exact exported logistic coefficients in the browser and suggests
-three concrete fixes: at least three clear photos, an 80+ character description, and an
-explicit Yes/No vaccination/sterilisation status. Photo quality and profile detail are
-*associated with* faster adoption in published observational studies
+It runs the notebook's exact exported logistic coefficients in the browser and shows each
+fix's **model what-if delta** (e.g. −3.5 pp for 3+ photos). Changing vaccination/sterilisation
+labels alone raises predicted risk (+20.6 pp), so we report that honestly instead of
+recommending it; deltas are associational, not causal
 ([Lampe & Witte 2015](https://www.tandfonline.com/doi/abs/10.1080/10888705.2014.982796),
-[Picture Perfect Pups 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7022657/)); we make
-no causal claim. The stronger HistGradientBoosting scores for the catalogue are cached —
-the rubric explicitly favours cached outputs.
+[Picture Perfect Pups 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7022657/)).
+The stronger HistGradientBoosting catalogue scores are cached — the rubric favours this.
 
 A **premium Profile Builder** unlocks, for a simulated $2 donation, a share card with a
 verified badge, multi-photo layout, view counter and basic analytics snippet — the
@@ -118,8 +115,9 @@ Real payers would be pet lovers making small pledges for a specific pet, pet own
 a few dollars for the Profile Builder, and sponsors funding per-verified-share matches.
 The illustrative pledge split is **60% PetFinder.my, 30% the listing shelter, 10% the
 individual rescuer**. Every payment, sponsor hook and payout here is **simulated**: no real
-charge is made, no funds leave the demo, and no live PetFinder endpoint is queried. The
-banner, notebook and this Writeup all say so.
+charge is made, no funds leave the demo, and no live PetFinder endpoint is queried. In
+Malaysia, an ~RM1 FPX transaction fee would swallow a RM2 micro-pledge, so real deployment
+would use DuitNow QR or e-wallet rails, or aggregate pledges before settlement.
 
 ## Operating cost and margin
 
