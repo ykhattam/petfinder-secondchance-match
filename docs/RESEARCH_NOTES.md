@@ -169,6 +169,43 @@ Pulled the top public notebooks from `kaggle kernels list --competition petfinde
 **Decision (v8):** add PR-AUC and a deliberately leaky random-fold comparison to the
 notebook and Writeup. Public v8 reports grouped 0.761, random 0.818, PR-AUC 0.545.
 
-Note: two deep research subagents hit the OpenCode Go 5-hour usage cap on 2026-12-20, so
-the full discussion/judge thread sweep was NOT completed. Findings above come from direct,
-verified CLI/code probes only.
+## Discussion / host clarification sweep (direct CLI, 2026-12-23 — complete)
+
+Pulled all 20 discussion topics and all 64 messages via `kaggle competitions topics list`
+and `topic-messages` (`--format json`, `-n -1` causes an API 500, so use the default page
+size). Full plain-text record saved at `/mnt/data/tmp/opencode/disc_audit/ALL_THREADS.txt`.
+Host clarifications relevant to our entry:
+
+- **General Awards (`765979`, 2026-12-17):** all entries are automatically eligible for all
+  three category awards, and may overlap categories. Community Engagement = strong,
+  consistent, repeat activity and word-of-mouth/inter-user interaction. Premium Feature =
+  value-added features users can optionally upgrade/subscribe to. Manual reviews are fine,
+  but automation should play the primary role; staffing costs need not be included.
+  -> **Action:** Writeup now explicitly maps our daily pledges/share card/leaderboard to
+  Community Engagement, Profile Builder to Premium Feature, and RM 0–2 cost to Budget
+  Deployment.
+- **Starter data in demos (`769579`, 2026-12-21; `768581`, 2026-12-16):** a limited subset
+  of starter rows on a public demo page is allowed with proper attribution; no bulk
+  download or redistribution of PetFinder photos. Open-sourcing trained weights is fine.
+  -> **Action:** added explicit PetFinder.my attribution and non-redistribution statement
+  to `app/index.html` footer and Writeup (5 demo photos).
+- **Video photos (`770040`, 2026-12-21):** dataset photos in the YouTube walkthrough are
+  fine with accreditation; blurring is unnecessary. Our screen-recording video qualifies.
+- **AI-assisted development (`768803`, 2026-12-17; `765979`):** allowed; winners disclose
+  tool use in their documentation. Already disclosed in Writeup.
+- **Writeup/demo edits (`765979`, 2026-12-19):** editable until the Feb 28 deadline; hosts
+  only see submissions when the competition closes.
+- **Cost presentation (`768559`, 2026-12-17):** hosts suggest API vs self-hosted options
+  plus a break-even estimate. Our static zero-API path is already the cheaper option; no
+  paid API path exists to compare, and we show a sensitivity table instead of claiming
+  measured conversion.
+- **Compliance check:** simulated payments, invented sponsor brands, no live PetFinder
+  scraping, no credentials, MIT code / CC BY 4.0 docs — all confirmed as the intended
+  shape by host replies.
+
+Competitor launches surfaced in discussions (useful for judging context):
+`Padrinho Rápido` (Cloudflare free tier, LightGBM, browser "what if" checks, SHAP planned),
+`Paw Daily` (static site, browser long-wait estimate, "shelter twin" sponsorship),
+`Free Competition Baseline` (3D renders, $0.009 for 20 animals), `Pet House Puzzle Gemini`
+(browser add-on + YouTube walkthrough). Our differentiators remain the shelter-grouped
+honesty gap, calibrated scores, and the RM 0–2 per 1,000 users static-cost story.

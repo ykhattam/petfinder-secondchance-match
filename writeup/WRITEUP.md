@@ -1,6 +1,6 @@
 # SecondChance Match — funding the pets who would wait the longest
 
-**Status: draft.** Only the YouTube URL placeholder remains. No credentials appear here or in the attached notebook.
+**Draft** (YouTube URL pending). No credentials in this Writeup or notebook.
 
 ## The problem
 
@@ -25,7 +25,8 @@ recording with real interactions is in the public repo at `media/demo_walkthroug
 The competition starter catalogue has 3,972 unlabelled pet profiles from the historical
 PetFinder.my adoption data (`test/test.csv`, with `test_images/` and `test_metadata/`).
 `AdoptionSpeed` exists only in the sample submission, so we use this file as the
-**fresh-input catalogue** the demo serves.
+**fresh-input catalogue** the demo serves. Five catalogue photos appear in the demo with
+attribution to PetFinder.my as a limited demonstration subset, not for redistribution.
 
 Supervised training uses the **official starter** `petfinder-adoption-prediction/train/train.csv`
 (14,993 pets, 24 columns including `AdoptionSpeed`), which the competition bundle provides.
@@ -107,7 +108,9 @@ verified badge, multi-photo layout, view counter and basic analytics snippet —
 concrete features real pet platforms charge for ([PetRescue NZ](https://www.petrescue.org.nz/pricing/),
 [Pets Home](https://www.petshome.app/en/pricing)). Nothing is actually charged. An impact
 dashboard shows simulated funds unlocked, profiles improved, high-risk pets prioritised
-and a simulated sponsor leaderboard.
+and a simulated sponsor leaderboard. This also addresses the general awards: repeat daily
+pledges, share cards and the leaderboard target Community Engagement; the optional Profile
+Builder is a Premium Feature; the RM 0–2 cost targets Budget Deployment.
 
 ## Who pays and where the money goes
 
@@ -146,9 +149,9 @@ claim measured conversion or real donations.
 
 ## Reproducibility and disclosure
 
-The attached notebook downloads the public training data, runs grouped-CV validation and
-baselines, prints every metric above and writes the exact JSON artifacts consumed by the
-static demo. **AI-assisted development tools (OpenCode agents) were used to write and
+The attached notebook uses the official starter training data (falling back to the
+byte-identical public copy), runs grouped-CV validation and baselines, prints every metric
+above and writes the JSON artifacts consumed by the demo. **AI-assisted development tools (OpenCode agents) were used to write and
 review the code, notebook and writeup; all claims were verified by executing the notebook
 and demo locally and on Kaggle**, as the host FAQ requires such tools to be disclosed.
 Code is MIT; this writeup is CC BY 4.0. No API keys, passwords or private credentials appear
