@@ -130,8 +130,10 @@ Public artifacts now live (2026-12-16):
   (pushed via `kaggle kernels push`; version 8 status **COMPLETE** (official starter data, PR-AUC + leaky-fold honesty check; core metrics unchanged), end-to-end run
   reproduced OOF AUC 0.7609 / 0.6823 / 0.6304 and ECE 0.0215).
 
-Still outstanding before submission: confirm the Kaggle notebook run completes
-successfully, product screenshots, <=3 min demo video, and replacing the YouTube
-placeholder in the Writeup. B2 remains UNKNOWN for judging until the video exists;
-B6 now has a public host but no measured long-run uptime SLO yet (GitHub Pages is
-free and has no spend cap risk; monitor through judging).
+All submission artifacts are now in place: notebook v8 **COMPLETE**, cover +
+5 screenshots + 101.5 s walkthrough (https://youtu.be/u-qKm3QPcuw, upload-ready
+copy at `media/demo_walkthrough.mp4`), and the URL inserted into the 1,493-word
+Writeup. Remaining manual step: set the YouTube video to **Unlisted** (not Private)
+and choose "No, it's not made for kids", then submit the Writeup in the Kaggle UI
+before 2027-02-28 23:59 UTC. B6 has a public host but no measured long-run uptime
+SLO yet (GitHub Pages is free and has no spend cap risk; monitor through judging).
