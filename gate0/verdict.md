@@ -130,10 +130,14 @@ Public artifacts now live (2026-12-16):
   (pushed via `kaggle kernels push`; version 8 status **COMPLETE** (official starter data, PR-AUC + leaky-fold honesty check; core metrics unchanged), end-to-end run
   reproduced OOF AUC 0.7609 / 0.6823 / 0.6304 and ECE 0.0215).
 
-All submission artifacts are now in place: notebook v8 **COMPLETE**, cover +
-5 screenshots + 101.5 s walkthrough (https://youtu.be/u-qKm3QPcuw, upload-ready
-copy at `media/demo_walkthrough.mp4`), and the URL inserted into the 1,493-word
-Writeup. Remaining manual step: set the YouTube video to **Unlisted** (not Private)
-and choose "No, it's not made for kids", then submit the Writeup in the Kaggle UI
-before 2027-02-28 23:59 UTC. B6 has a public host but no measured long-run uptime
-SLO yet (GitHub Pages is free and has no spend cap risk; monitor through judging).
+**SUBMITTED 2026-12-26 (Main Track, 7/7 checklist complete).** Kaggle Writeup:
+`https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/new-writeup-1798274896233`
+(1,225 words by Kaggle's counter / 1,493 by `wc -w`, under the 1,500 limit).
+Notebook v8 **COMPLETE** attached; unlisted 101.5 s walkthrough
+(https://youtu.be/u-qKm3QPcuw) embedded plus cover + 8 gallery items; live demo,
+GitHub repo and notebook added as Project Links.
+
+Remaining obligations through judging (~2027-04-30): keep the GitHub Pages demo,
+public Kaggle notebook and unlisted YouTube video online. Writeup remains retractable,
+editable and resubmittable until 2027-02-28 23:59 UTC. B6 has a public host but no
+measured long-run uptime SLO yet (GitHub Pages is free with no spend-cap risk).
