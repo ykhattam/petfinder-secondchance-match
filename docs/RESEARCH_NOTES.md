@@ -316,3 +316,11 @@ on AUC or breadth of ML models, while our edge remains honest grouped validation
 calibration, working fresh-input system and RM 0–2 cost. Optional low-risk edits:
 (a) cited Malaysian fee numbers in the Writeup; (b) live collective-streak counter in
 the demo (would require re-recording media).
+
+**Applied (owner chose "best for all costs"):** (a) only. Replaced the single FPX/DuitNow
+sentence with cited 2026 fees (FPX RM1.00–2.50 flat; DuitNow QR 0–1.5%, 0% for NGOs on
+TNG, 0.25–0.35% RHB) and shortened the video-file sentence to stay under 1,500 words.
+All four citation URLs verified HTTP 200. No media or notebook changes; user must retract,
+paste the updated Writeup, and resubmit on Kaggle if they want the cited version judged.
+(b) collective streak deliberately deferred (UI + media re-record cost exceeds expected
+rubric gain on an already-submitted entry).
