@@ -1,6 +1,6 @@
 # SecondChance Match — funding the pets who would wait the longest
 
-**Draft** (YouTube URL pending).
+**Final.** No credentials in this Writeup or notebook.
 
 ## The problem
 
@@ -15,7 +15,7 @@ get featured and their match tier — the engine of the product, not a badge.
 Static website: https://ykhattam.github.io/petfinder-secondchance-match/ .
 Code: https://github.com/ykhattam/petfinder-secondchance-match .
 Reproducible notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv .
-Demo video (<=3 min): [YOUTUBE URL — TODO before submission]. An upload-ready ~1:42
+Demo video (<=3 min): https://youtu.be/u-qKm3QPcuw . An upload-ready ~1:42
 recording with real interactions is in the public repo at `media/demo_walkthrough.mp4`
 (screenshots in `media/screenshots/`).
 
