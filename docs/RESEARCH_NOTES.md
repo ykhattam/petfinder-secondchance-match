@@ -259,4 +259,60 @@ before technical checks, so the first 15 seconds of the video carry outsized wei
    on every catalogue card, in the fresh coach result, and explained in the demo cost panel
    and Writeup as assumptions, not measured shelter invoices.
 3. Media re-recorded (5 screenshots + 101.5 s video) after these UI changes.
-   Writeup at **1,493 words** (≤1,500), with the YouTube URL still the only placeholder.
+   Writeup at **1,493 words** (≤1,500); YouTube URL inserted and **Main Track submitted
+   2026-12-26** (7/7 complete).
+
+## Global post-submission sweep (2026-12-26, web + GitHub + literature)
+
+Goal: check whether any solution anywhere beats the submitted entry before the Feb 28
+edit/resubmit deadline.
+
+### Competing public entries found worldwide (beyond Kaggle kernels)
+- `until-home` (`Sudharsan-Velumani`): LightGBM AUC **0.79** for >100 d wait, itemised
+  care budgets at **public Malaysian clinic prices**, and a steered-matching replay where
+  **76%** of a 10%-of-budgets pool reached true 100+ d waiters vs 33% random / 12%
+  appeal-ranked. This is stronger than our 0.761 AUC and better evidence of allocation impact.
+- `caredays` (`keih428`): 5-class probabilities -> survival curve -> remaining care days
+  with a **checked range** and rescuer-level shared factor; more principled than our
+  flat 150-day cap, but needs re-validation.
+- `pawloop` (`cgrjfk`): 3 browser models — spotlight ranking, **donation-amount
+  recommendation**, and **churn re-engagement** — plus a daily feeding streak game.
+  Strongest Community Engagement design found.
+- `pawspark` (`LocMixi2-5`): 4 browser/edge models (distilled int8 ONNX vision,
+  rescue-twin matcher, GroupKFold LightGBM, anti-bot/fraud LGBM + dHash).
+- `pawtrust` (`encuebe85-art`): fraud typologies, rescuer-grouped + **temporal holdout**,
+  PR-AUC, clinic-direct settlement, reconciliation against invoices.
+- `pawbridge` (`mogzz2008`): 5-class LightGBM -> expected days × monthly care cost +
+  vaccine/neuter gaps, SimHash near-duplicate check, pure client-side JS.
+- `furguard-care` (`joaohounkonnou90-beep`): browser LightGBM 0.748 AUC, photo quality
+  coach, embeddable Shadow-DOM widget, Turnstile + Stripe test mode.
+- Historic 2017 PetFinder winner (`kaggler-ja`): >5,000 features, 4-model stacking,
+  adversarial validation dropping train rows dissimilar to test — consistent with our
+  documented train/test fee shift (0–3000 vs 0–1500), but far beyond our cost envelope.
+
+### Findings that change our own claims
+1. **Malaysian fee reality (verified 2026 sources):** FPX is flat **RM1.00** (toyyibPay
+   individual) / **RM1.25** (Billplz Basic) / **RM2.50** (HitPay) per transaction, which
+   indeed kills an RM2 pledge. DuitNow QR is **0–1.5%**: Maybank QRPayBiz waived, BSN
+   free, UOB 0% until 2026-12-31, RHB 0.25–0.35% from 2027-01-01, TNG 0.5% **exempt for
+   NGOs**, CHIP 1% min RM0.15. On RM2, DuitNow QR costs ~RM0.00–0.03, so our Writeup
+   sentence ("would use DuitNow QR or e-wallet rails, **or aggregate pledges before
+   settlement**") understates DuitNow's viability. Tightening this with cited numbers is
+   the single highest-confidence accuracy fix available.
+2. **Behavioural evidence (Levari & Norton, JESP 2026, 11 experiments / 12,688 people):**
+   an active **collective donor streak** ("the last 4 people in a row donated") outperformed
+   popularity/social-norm messages and raised perceived personal impact; broken streaks
+   did not work. Structural gamification / goal-gradient / opt-in leaderboards also raise
+   giving in 2025–2026 studies. Our simulated ledger could show a live streak counter at
+   zero ML or hosting cost — a candidate Community Engagement upgrade.
+3. **Survival/AFT literature (2025–2026):** Cox and accelerated failure time models are
+   standard for shelter length of stay; conformal or checked ranges are the honest way to
+   express uncertainty in care-day forecasts. Our flat-cap formula is explicitly labelled
+   as assumptions, so it is honest but not SOTA.
+
+### Verdict
+No paradigm justifies rebuilding a 7/7-submitted, verified entry. The top competitors win
+on AUC or breadth of ML models, while our edge remains honest grouped validation,
+calibration, working fresh-input system and RM 0–2 cost. Optional low-risk edits:
+(a) cited Malaysian fee numbers in the Writeup; (b) live collective-streak counter in
+the demo (would require re-recording media).
