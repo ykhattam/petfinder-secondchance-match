@@ -16,8 +16,7 @@ Static website: https://ykhattam.github.io/petfinder-secondchance-match/ .
 Code: https://github.com/ykhattam/petfinder-secondchance-match .
 Reproducible notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv .
 Demo video (<=3 min): https://youtu.be/u-qKm3QPcuw . An upload-ready ~1:42
-recording with real interactions is in the public repo at `media/demo_walkthrough.mp4`
-(screenshots in `media/screenshots/`).
+recording and screenshots are in the public repo.
 
 ## Data and how it is used
 
@@ -120,8 +119,12 @@ a few dollars for the Profile Builder, and sponsors funding per-verified-share m
 The illustrative pledge split is **60% PetFinder.my, 30% the listing shelter, 10% the
 individual rescuer**. Every payment, sponsor hook and payout here is **simulated**: no real
 charge is made, no funds leave the demo, and no live PetFinder endpoint is queried. In
-Malaysia, an ~RM1 FPX transaction fee would swallow a RM2 micro-pledge, so real deployment
-would use DuitNow QR or e-wallet rails, or aggregate pledges before settlement.
+Malaysia, FPX charges a flat RM1.00–2.50 per transaction
+([toyyibPay](https://malaysiapg.com.my/best/payment-gateway-duitnow-qr),
+[HitPay](https://hitpayapp.com/my/pricing)), swallowing an RM2 pledge; DuitNow QR costs
+0–1.5%, with 0% for NGOs ([TNG](https://www.tngdigital.com.my/assets/images/DuitNow_Merchant_Agreement.pdf))
+or 0.25–0.35% ([RHB, via Fintech News Malaysia](https://fintechnews.my/61646/payments-remittance-malaysia/qr-charge-mof-duitnow-merchant-fees)),
+so ~RM0–0.03 on RM2.
 
 ## Operating cost and margin
 
