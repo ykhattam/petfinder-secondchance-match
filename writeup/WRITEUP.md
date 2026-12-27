@@ -14,7 +14,7 @@ simulated match. It is the engine of the product, not a badge.
 Static website: https://ykhattam.github.io/petfinder-secondchance-match/ .
 Code: https://github.com/ykhattam/petfinder-secondchance-match .
 Reproducible notebook: https://www.kaggle.com/code/yassineelkhattam/secondchance-match-rehoming-urgency-grouped-cv .
-Demo video (<=3 min): https://youtu.be/u-qKm3QPcuw . An upload-ready ~1:42
+Demo video (<=3 min): https://youtu.be/iapgxYkNzNg . An upload-ready ~1:42
 recording and screenshots are in the public repo.
 
 ## Data and how it is used
