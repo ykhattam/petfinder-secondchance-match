@@ -343,7 +343,9 @@ Six refutable discrepancies were found and fixed:
 | 6 | Stale word counts / cost line in `gate0/verdict.md` and `docs/RUBRIC_SELF_AUDIT.md` | S:4 | Updated to 1,486 words (`wc -w`) and annualised-domain basis. |
 
 Final Writeup **1,486 words** (`wc -w`), 0 placeholders, 0 credential patterns.
-Media re-recorded (5 screenshots + 101.5 s video) after fixes 1 and 3; notebook v8 and
-stress-test outputs unchanged. Remaining non-falsifiable-by-design items are explicitly
+Media re-recorded (5 screenshots + 101.5 s video) after fixes 1 and 3; narration later
+loudness-normalised (-26.9 -> -17.5 LUFS) and uploaded as a new unlisted video
+https://youtu.be/iapgxYkNzNg (old quiet video deleted). Notebook v8 and stress-test
+outputs unchanged. Remaining non-falsifiable-by-design items are explicitly
 labelled as assumptions (150-day cap, RM12/RM8 daily care costs, simulated conversion
 sensitivity, no server-side Sybil defence in the client-only demo).

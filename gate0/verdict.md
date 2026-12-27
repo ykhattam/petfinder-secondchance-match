@@ -134,7 +134,8 @@ Public artifacts now live (2026-12-16):
 `https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/new-writeup-1798274896233`
 (final falsification-pass word count: 1,486 by `wc -w`, under the 1,500 limit).
 Notebook v8 **COMPLETE** attached; unlisted 101.5 s walkthrough
-(https://youtu.be/u-qKm3QPcuw) embedded plus cover + 8 gallery items; live demo,
+(https://youtu.be/iapgxYkNzNg, loudness-normalised -17.5 LUFS) embedded plus cover +
+8 gallery items; live demo,
 GitHub repo and notebook added as Project Links.
 
 Remaining obligations through judging (~2027-04-30): keep the GitHub Pages demo,
