@@ -324,3 +324,26 @@ All four citation URLs verified HTTP 200. No media or notebook changes; user mus
 paste the updated Writeup, and resubmit on Kaggle if they want the cited version judged.
 (b) collective streak deliberately deferred (UI + media re-record cost exceeds expected
 rubric gain on an already-submitted entry).
+
+## Adversarial falsification pass (2026-12-27, `forensic` + direct recomputation)
+
+Attempted to disprove every numerical and behavioural claim. Headline metrics, counts,
+hashes, what-if deltas, care-budget formula, bot stress numbers, live URLs and
+no-PetFinder-scraping all **survived** (exact recomputation from `outputs/metrics.json`,
+`train.csv`, `pets.json`, `browser_model.json`, `stress_test.py`, and HTTP GET checks).
+Six refutable discrepancies were found and fixed:
+
+| # | Attempted refutation | Severity | Fix |
+| :--- | :--- | :--- | :--- |
+| 1 | `writeup/WRITEUP.md` claimed high-risk pets "get featured first" with model-set match tier; `renderGrid()` rendered unsorted order and `pledge()` paid flat RM1 | S:6 | `app.js` now sorts catalogue by `urgency_prob` descending; Writeup states ranking features pets first, coach suggests a match tier, catalogue pledge is flat RM1. `docs/VIDEO_SCRIPT.md` aligned. |
+| 2 | `stress_test.py` debits pool at attempt, `app.js` at payout (+2.6 s) | S:4 | Documented the conservative reservation in the script docstring and Writeup; stress numbers unchanged. |
+| 3 | Premium Builder charged "simulated $2" (USD) into an RM ledger | S:3 | Changed to RM 2 in `app.js`, Writeup, video script, narration and caption. |
+| 4 | Writeup said rejected-variant numbers "are in the notebook"; they live in `outputs/ERROR_ANALYSIS.md` | S:5 | Writeup now cites `outputs/ERROR_ANALYSIS.md` in the public repo. |
+| 5 | Annualised domain RM 0–1.50/year added into a "monthly" RM 0–2.00 total | S:4 | Both demo cost panel and Writeup now state ≤RM0.13/month and an explicit conservative RM 2.00 monthly cap allowing a full year's domain in one month. |
+| 6 | Stale word counts / cost line in `gate0/verdict.md` and `docs/RUBRIC_SELF_AUDIT.md` | S:4 | Updated to 1,486 words (`wc -w`) and annualised-domain basis. |
+
+Final Writeup **1,486 words** (`wc -w`), 0 placeholders, 0 credential patterns.
+Media re-recorded (5 screenshots + 101.5 s video) after fixes 1 and 3; notebook v8 and
+stress-test outputs unchanged. Remaining non-falsifiable-by-design items are explicitly
+labelled as assumptions (150-day cap, RM12/RM8 daily care costs, simulated conversion
+sensitivity, no server-side Sybil defence in the client-only demo).
