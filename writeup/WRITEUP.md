@@ -1,7 +1,5 @@
 # SecondChance Match — funding the pets who would wait the longest
 
-**Final.** No credentials in this Writeup or notebook.
-
 ## The problem
 
 A "Donate Now" button asks for money before it gives the visitor anything of value.
@@ -9,8 +7,9 @@ PetFinder.my, shelters and individual rescuers need a lighter way to turn an eve
 pet-lover moment into steady funding. **SecondChance Match** gives the visitor something
 first: an estimate of whether a rescue pet would otherwise wait 90+ days for a home,
 three concrete suggestions to improve that pet's listing, and a one-tap simulated
-micro-pledge that a simulated sponsor matches inside a declared daily pool. The model decides which pets
-get featured and their match tier — the engine of the product, not a badge.
+micro-pledge that a simulated sponsor matches inside a declared daily pool. The model ranks which pets
+get featured first and suggests a match tier in the listing coach; catalogue pledges use a flat RM1
+simulated match. It is the engine of the product, not a badge.
 
 Static website: https://ykhattam.github.io/petfinder-secondchance-match/ .
 Code: https://github.com/ykhattam/petfinder-secondchance-match .
@@ -47,7 +46,7 @@ fitted **inside each training fold only**), missing-name/description indicators,
 label-free, transductive **shelter-size count** computed from all `RescuerID` values without
 using any target. We tested and rejected five alternatives: breed target encoding, rank averaging, a
 sentiment lexicon, typed-token TF-IDF and shelter-count quantile bins (no gain or worse
-AUC/ECE); numbers are in the notebook.
+AUC/ECE), documented with numbers in `outputs/ERROR_ANALYSIS.md` in the public repo.
 
 ## Validation
 
@@ -65,17 +64,13 @@ report out-of-fold results:
 | LightGBM (15 leaves) alone | 0.758 | 0.511 | 0.169 | 0.032 |
 | **Probability blend — shipped catalogue scores** | **0.761** | **0.506** | **0.167** | **0.021** |
 
-The shipped scores are a **probability average** of the two boosting models: rank
-averaging was tested and rejected because it destroys calibration. A **cluster bootstrap
-over shelters** gives a 95% interval for OOF AUC — an interval, not a single headline
-number: approximately **[0.738, 0.784]**. As an honesty check we also report the
-deliberately leaky random-fold AUC: because it shares shelters across folds it scores
-substantially higher (0.818) — we quote the grouped number, which is what an unseen
-shelter actually experiences. PR-AUC for the blend is 0.545 against a 28% base rate.
-Slice analysis
-is reported, not hidden: dogs 0.756, cats 0.768, pets aged 0–3 months 0.748, 4–12 months
-0.710 (weakest large slice), 13+ 0.726, zero-photo pets 0.689 (ECE 0.077, n=341), 3+
-photos 0.768. Fee ranges differ (train 0–3000, served 0–1500) — a documented shift.
+The shipped scores average the two models' probabilities; rank averaging destroyed
+calibration and was rejected. A **shelter cluster bootstrap** gives a 95% OOF AUC
+interval **[0.738, 0.784]**. The deliberately leaky random-fold AUC is **0.818**
+(shelters shared across folds); we quote **0.761**, which an unseen shelter actually
+experiences. PR-AUC is 0.545 against a 28% base rate. Weakest slices are reported, not
+hidden: dogs 0.756, cats 0.768, 0–3 months 0.748, 4–12 months 0.710 (weakest large),
+13+ 0.726, zero photos 0.689 (ECE 0.077, n=341), 3+ photos 0.768. Fee ranges differ (train 0–3000, served 0–1500) — a documented shift.
 Seeds, hashes and versions are in the notebook.
 
 ## Product and user experience
@@ -88,8 +83,8 @@ action, but only from a **declared RM100 daily pool** with a **two-pledge per-de
 cap**, one pledge per pet per device and a three-per-minute velocity limit. Real corporate
 matching is verified before disbursement and paid in batches; the demo mirrors that shape
 without moving money. Sponsor brands are invented and no real logos are used.
-A synthetic stress test (`notebook/stress_test.py`) replays 1,000 honest visitors (~2%
-conversion) plus 1,500 bot attempts. Caps block 98/100 single-device bursts, but 300
+A synthetic stress test (`notebook/stress_test.py`) replicates the gate order and limits
+(pool debit at attempt time) on 1,000 honest visitors (~2% conversion) plus 1,500 bot attempts. Caps block 98/100 single-device bursts, but 300
 distributed Sybil devices drain the RM100 pool first, starving all 23 honest pledges. We
 report this failure openly: production needs server-side identity, per-IP quotas and
 proof-before-payout.
@@ -103,7 +98,7 @@ recommending it; deltas are associational, not causal
 [Picture Perfect Pups 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7022657/)).
 The stronger HistGradientBoosting catalogue scores are cached — the rubric favours this.
 
-A **premium Profile Builder** unlocks, for a simulated $2 donation, a share card with a
+A **premium Profile Builder** unlocks, for a simulated RM2 donation, a share card with a
 verified badge, multi-photo layout, view counter and basic analytics snippet — the
 concrete features real pet platforms charge for ([PetRescue NZ](https://www.petrescue.org.nz/pricing/),
 [Pets Home](https://www.petshome.app/en/pricing)). Nothing is actually charged. An impact
@@ -128,11 +123,12 @@ so ~RM0–0.03 on RM2.
 
 ## Operating cost and margin
 
-Static hosting is free-tier edge hosting; catalogue inference is cached and fresh-input
-inference runs in the visitor's browser. There is no paid API, GPU server or per-call LLM
-chain in the required path. Estimated monthly hosting plus inference **per 1,000 active
-users is RM 0–2.00** (about US$0–0.50): static requests and browser compute are RM 0,
-a tiny KV tier is RM 0–0.50, and an optional domain RM 0–1.50, consistent with
+Static hosting is free edge hosting; catalogue inference is cached and fresh-input
+inference runs in the visitor's browser. No paid API, GPU or LLM chain is in the required
+path. Hosting plus inference **per 1,000 active users is RM 0–2.00** (~US$0–0.50): static
+requests and browser compute are RM 0, a tiny KV tier is RM 0–0.50, and an optional
+domain RM 0–1.50/year (≤RM0.13/month); RM 2.00 is a conservative monthly cap allowing
+a full year's domain in one month. Consistent with
 [Cloudflare Pages](https://pages.cloudflare.com/) and
 [Workers](https://developers.cloudflare.com/workers/platform/pricing/) free tiers.
 

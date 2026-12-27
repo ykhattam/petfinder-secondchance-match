@@ -116,7 +116,7 @@ only after this recorded owner GO.
   `outputs/ERROR_ANALYSIS.md`. All metrics in `outputs/metrics.json`.
 - Artifacts built: `notebook/petfinder_urgency.ipynb` (generated from the validated
   `notebook/pipeline.py`), `app/` static demo (cached scores + client-side logistic
-  for fresh inputs), `writeup/WRITEUP.md` (1,216 words), `media/cover.png`.
+  for fresh inputs), `writeup/WRITEUP.md` (1,486 words after falsification pass), `media/cover.png`.
 - Local HTTP smoke test: `/`, `/app.js`, both JSON data files and an image all
   returned HTTP 200. No paid API, no GPU and no cloud spend used.
 - Local git repository committed (827b430); nothing published remotely yet.
@@ -132,7 +132,7 @@ Public artifacts now live (2026-12-16):
 
 **SUBMITTED 2026-12-26 (Main Track, 7/7 checklist complete).** Kaggle Writeup:
 `https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/new-writeup-1798274896233`
-(1,225 words by Kaggle's counter / 1,493 by `wc -w`, under the 1,500 limit).
+(final falsification-pass word count: 1,486 by `wc -w`, under the 1,500 limit).
 Notebook v8 **COMPLETE** attached; unlisted 101.5 s walkthrough
 (https://youtu.be/u-qKm3QPcuw) embedded plus cover + 8 gallery items; live demo,
 GitHub repo and notebook added as Project Links.

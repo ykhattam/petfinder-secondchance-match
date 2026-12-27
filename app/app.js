@@ -114,7 +114,8 @@ function card(pet) {
 function renderGrid() {
   const tier = $('tierFilter').value, q = $('search').value.trim().toLowerCase();
   const list = state.pets.filter((p) =>
-    (tier === 'all' || p.tier === tier) && (!q || p.PetID.toLowerCase().includes(q)));
+    (tier === 'all' || p.tier === tier) && (!q || p.PetID.toLowerCase().includes(q)))
+    .sort((a, b) => b.urgency_prob - a.urgency_prob || a.PetID.localeCompare(b.PetID));
   $('grid').innerHTML = '';
   list.slice(0, state.shown).forEach((p) => $('grid').appendChild(card(p)));
   $('more').style.display = list.length > state.shown ? 'block' : 'none';
@@ -227,7 +228,7 @@ function init() {
       <ol>${c.fixes.length ? c.fixes.map((f) => `<li>${f}</li>`).join('') :
         '<li>All three coach checks pass — this profile is ready to share.</li>'}</ol>
       <p><button class="ghost" type="button" id="customPledge">Record simulated pledge (RM 2)</button>
-      <button class="ghost" type="button" id="builder">Unlock Profile Builder ($2 simulated)</button></p>
+      <button class="ghost" type="button" id="builder">Unlock Profile Builder (RM 2 simulated)</button></p>
       <div id="builderOut"></div>`;
     $('customPledge').addEventListener('click', () => pledge('custom:' + Math.round(p * 1000), PLEDGE));
     $('builder').addEventListener('click', () => {

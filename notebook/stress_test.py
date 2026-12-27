@@ -6,7 +6,9 @@ Replicates the exact gate order and constants in app/app.js::pledge:
   3. daily cap: 2 verified pledges / device / UTC day
   4. declared sponsor pool: RM 100 / day (RM 2 pledge + RM 1 match = RM 3)
 
-All pledges and funds here are simulated. Output: outputs/stress_test.json.
+All pledges and funds here are simulated. Pool debit is modeled at attempt time
+(conservative reservation); app.js debits at payout 2.6 s later, so this avoids
+transient over-commit under simultaneous bursts. Output: outputs/stress_test.json.
 """
 import argparse
 import json

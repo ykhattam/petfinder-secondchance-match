@@ -33,7 +33,7 @@ Status legend: DONE / PARTIAL / TODO. B2 becomes PASS only when all links resolv
 
 ## Operating Cost & Margin — 10%
 
-- [x] DONE — Cost table per 1,000 users in `docs/COST_MODEL.md` and Writeup (RM 0–1.50).
+- [x] DONE — Cost table per 1,000 users in `docs/COST_MODEL.md` and Writeup (RM 0–2.00 conservative cap; domain RM 1.50/year annualised ≤RM0.13/month).
 - [x] DONE — No paid API in required path; rate limits and spend cap documented.
 - [x] DONE — Static hosting + cached scores + browser inference.
 
